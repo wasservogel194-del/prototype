@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بيت أزولا ذكي ثلاثي الأبعاد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هندسي، واضح، عملي — مخطط مشروع زراعي يُعرض على مستثمر أو مقاول
+   IDEA: نموذج ورشة حيّ: البيت البلاستيكي نفسه هو الصفحة، والأنظمة تُشغَّل أمامك
+   PICTURE: مشهد ثلاثي الأبعاد كبير للبيت 50×8 م مع الطوابق والروبوت والأنابيب والحساسات
+   COLOUR and TYPE: أخضر الأزولا العميق + أبيض + أصفر الآلة كلمسة حادة؛ IBM Plex Sans Arabic
+   LAYOUT: المشهد في الأعلى مع لوحة تحكم جانبية، ثم المواصفات والحسابات ومنطق التحكم */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f4,#0c1511);--ink:light-dark(#15221b,#e7efe9);--mut:light-dark(#57685e,#9fb3a7);--deep:#0f3b2c;--leaf:#3f8a2e;--acc:#f2b705;--line:light-dark(#d9e2db,#22342b);--card:light-dark(#fff,#13201a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+header.band{background:var(--deep);color:#eaf4ee;padding-bottom:22px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2{font-size:26px;line-height:1.2;margin:0 0 14px}
+h3{font-size:18px;margin:0 0 6px}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px}
+.kpis div{font-size:14px;color:#b9d3c3}.kpis b{display:block;font-size:24px;color:#fff;font-weight:700}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;background:var(--deep)}
+#view{position:relative;height:min(76vh,760px);min-height:420px;overflow:hidden;background:#dce9e2}
+#view canvas{display:block;width:100%;height:100%}
+#labels{position:absolute;inset:0;pointer-events:none}
+.lb{position:absolute;transform:translate(50%,-100%);white-space:nowrap;font-size:13px;padding:3px 8px;border-radius:6px;background:rgba(15,59,44,.88);color:#fff}
+.lb.s{background:rgba(255,255,255,.94);color:#123;border:1px solid #3f8a2e;font-variant-numeric:tabular-nums}
+.lb.s.hot{border-color:#d4380d;color:#a8250a}
+.cams{position:absolute;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px}
+.cams button{min-height:36px;padding:4px 12px;border-radius:18px;border:0;background:rgba(255,255,255,.92);color:#0f3b2c;font:500 14px inherit;font-family:inherit;cursor:pointer}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#0f3b2c;font-size:18px}
+aside{background:var(--card);color:var(--ink);padding:16px;overflow:auto;max-height:min(76vh,760px);border-inline-start:1px solid var(--line)}
+aside section{padding:12px 0;border-bottom:1px solid var(--line)}aside section:last-child{border:0}
+.tg{display:flex;flex-wrap:wrap;gap:6px}
+.tg label{display:flex;align-items:center;gap:6px;min-height:40px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:15px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--leaf)}
+.tier{display:grid;grid-template-columns:62px minmax(0,1fr) 64px;align-items:center;gap:8px;font-size:15px}
+.tier output{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:36px;accent-color:var(--leaf)}
+select,.btn{min-height:44px;font:500 16px inherit;font-family:inherit;border-radius:8px}
+select{width:100%;padding:0 10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn{border:0;padding:0 16px;background:var(--leaf);color:#fff;cursor:pointer}
+.btn.y{background:var(--acc);color:#1a1a1a}.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,select:focus-visible,.cams button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.meter{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:6px 0}.meter i{display:block;height:100%;width:0;background:var(--leaf);transition:width .3s}
+.dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dash div{border:1px solid var(--line);border-radius:8px;padding:8px}
+.dash b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.dash small,.note{color:var(--mut);font-size:13px}
+.st{display:inline-block;padding:1px 8px;border-radius:10px;font-size:13px;background:var(--line)}.st.on{background:#d8f0cf;color:#1f5a14}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{font-weight:700;color:var(--mut);font-size:14px}td.n{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.warn{border-inline-start:4px solid var(--acc);background:light-dark(#fff8e1,#2a2410);padding:12px 14px;border-radius:6px}
+pre,.scroll{overflow-x:auto}
+@media(max-width:900px){.stage{grid-template-columns:1fr}#view{height:62vh}aside{max-height:none;border:0}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band">
+<h1>بيت بلاستيكي ذكي لزراعة الأزولا — 4 طوابق متحركة</h1>
+<div style="color:#b9d3c3">50 م طولاً × 8 م عرضاً، مقسوم بالعرض إلى نصفين (يمين ويسار) بممر خدمة مركزي يسير فيه روبوت الحصاد.</div>
+<div class="kpis">
+<div><b>72</b>حوضاً (2 × 9 × 4)</div>
+<div><b>968 م²</b>مساحة سطح مائي</div>
+<div><b>≈ 194 كغ/يوم</b>على فرض 200 غ/م²/يوم</div>
+<div><b>≈ 6,770 دج/يوم</b>على فرض 35 دج/كغ</div>
+</div>
+</header>
+
+<div class="stage">
+<div id="view"><div id="load">جارٍ تحميل النموذج ثلاثي الأبعاد…</div><div id="labels"></div>
+<div class="cams"><button data-c="0">منظر عام</button><button data-c="1">داخل الممر</button><button data-c="2">مقطع عرضي</button><button data-c="3">من الأعلى</button></div>
+</div>
+<aside>
+<section><h3>طبقات العرض</h3><div class="tg">
+<label><input type="checkbox" id="lCover" checked>الغطاء البلاستيكي</label>
+<label><input type="checkbox" id="lWater" checked>شبكة المياه</label>
+<label><input type="checkbox" id="lLed" checked>الإنارة LED</label>
+<label><input type="checkbox" id="lSens" checked>الحساسات</label>
+<label><input type="checkbox" id="lNames" checked>أسماء الأجزاء</label>
+</div></section>
+<section><h3>رفع وخفض الطوابق</h3><div class="note">كل طابق يتحرك على رافعات لولبية في الأعمدة (المدى ±30 سم، مع حد أدنى 60 سم بين الطوابق).</div>
+<div id="tiers"></div>
+<div class="row"><button class="btn g" id="tReset">إعادة الضبط</button><span id="tMove" class="note"></span></div></section>
+<section><h3>آلة جمع الأزولا</h3>
+<select id="hTier"><option value="0">الطابق 1</option><option value="1">الطابق 2</option><option value="2">الطابق 3</option><option value="3" selected>الطابق 4</option><option value="all">كل الطوابق</option></select>
+<div class="row"><button class="btn y" id="hGo">بدء الحصاد</button><button class="btn g" id="hSpeed">السرعة ×1</button></div>
+<div class="note" id="hState" style="margin-top:8px">جاهزة في محطة التفريغ</div>
+<div class="meter"><i id="hBin"></i></div>
+<div class="note">المحصول في هذه الجولة: <b id="hKg">0.0</b> كغ</div></section>
+<section><h3>المراقبة والمناخ <span class="note">(قيم محاكاة)</span></h3>
+<div class="dash">
+<div><small>متوسط الحرارة</small><b id="dT">--</b></div>
+<div><small>متوسط الرطوبة</small><b id="dH">--</b></div>
+<div><small>حرارة الماء</small><b id="dW">--</b></div>
+<div><small>pH الماء</small><b id="dP">--</b></div>
+</div>
+<div class="row" style="font-size:14px">مراوح الشفط <span class="st" id="sFan">متوقفة</span> جدار التبريد <span class="st" id="sPad">متوقف</span> الإنارة <span class="st on" id="sLed">تعمل</span></div>
+<div class="row"><button class="btn g" id="hot">محاكاة حرّ الظهيرة</button></div></section>
+</aside>
+</div>
+
+<section class="band">
+<h2>المواصفات والتقسيم</h2>
+<div class="grid3">
+<div class="card"><h3>الأبعاد</h3><table><tbody>
+<tr><td>الطول × العرض</td><td class="n">50 × 8 م</td></tr>
+<tr><td>ارتفاع الجدار الجانبي / القمة</td><td class="n">4.3 / 6.2 م</td></tr>
+<tr><td>ممر الخدمة المركزي</td><td class="n">2.0 م</td></tr>
+<tr><td>عرض كل نصف (رفّ)</td><td class="n">2.8 م</td></tr>
+<tr><td>منطقة الدخول والتحكم</td><td class="n">3.0 م</td></tr>
+<tr><td>منطقة جدار التبريد</td><td class="n">2.0 م</td></tr>
+<tr><td>وحدات على طول كل نصف</td><td class="n">9 × 5 م</td></tr>
+<tr><td>مقاس الحوض</td><td class="n">4.8 × 2.8 × 0.2 م</td></tr>
+<tr><td>ارتفاع الطوابق (افتراضي)</td><td class="n">45 / 135 / 225 / 315 سم</td></tr>
+</tbody></table></div>
+<div class="card"><h3>الطاقة الإنتاجية</h3><table><tbody>
+<tr><td>مساحة الحوض</td><td class="n">13.44 م²</td></tr>
+<tr><td>عدد الأحواض</td><td class="n">72</td></tr>
+<tr><td>إجمالي السطح المزروع</td><td class="n">967.7 م²</td></tr>
+<tr><td>الإنتاج اليومي (200 غ/م²)</td><td class="n">193.5 كغ</td></tr>
+<tr><td>الإنتاج الشهري (30 يوماً)</td><td class="n">≈ 5.8 طن</td></tr>
+<tr><td>الإيراد اليومي (35 دج/كغ)</td><td class="n">≈ 6,773 دج</td></tr>
+<tr><td>الإيراد الشهري</td><td class="n">≈ 203,000 دج</td></tr>
+</tbody></table><p class="note">الأرقام مبنية على مردود 200 غ/م²/يوم وسعر 35 دج/كغ؛ المردود الفعلي يتغيّر مع الحرارة والإضاءة والتغذية، والطوابق السفلية تعتمد أكثر على LED.</p></div>
+<div class="card"><h3>الحمولة الإنشائية</h3><table><tbody>
+<tr><td>عمق الماء التصميمي</td><td class="n">8 سم</td></tr>
+<tr><td>وزن الماء في الحوض</td><td class="n">≈ 1.08 طن</td></tr>
+<tr><td>طابق واحد في نصف واحد</td><td class="n">≈ 9.7 طن</td></tr>
+<tr><td>حمولة كل حامل رفع</td><td class="n">≈ 0.5 طن</td></tr>
+<tr><td>إجمالي ماء البيت</td><td class="n">≈ 77 طناً</td></tr>
+</tbody></table>
+<p class="warn">الرفع يتم والحوض نصف مُفرَّغ (صمام تصريف آلي قبل الحركة)، والرافعات اللولبية بقدرة 1 طن لكل عمود، والأعمدة على قواعد خرسانية. هذا يحتاج اعتماد مهندس إنشائي قبل التنفيذ.</p></div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<h2>الأنظمة الستة</h2>
+<table class="stack"><thead><tr><th>النظام</th><th>المكوّنات</th><th>الكمية</th><th>طريقة العمل</th></tr></thead><tbody>
+<tr><td>الرفع والخفض</td><td>رافعات لولبية على الأعمدة + محرك مع عمود نقل لكل طابق</td><td class="n">8 محركات، 160 حاملاً</td><td>يرفع الطابق كاملاً لضبط بعد الإنارة أو لإتاحة الحصاد والصيانة؛ حساسات نهاية الشوط تمنع التصادم.</td></tr>
+<tr><td>آلة الجمع</td><td>روبوت على سكتين في الممر، صاري عمودي، ذراعان تلسكوبيان بمكشطة 4.4 م، حاوية وتصفية</td><td class="n">1</td><td>يقف أمام كل وحدة، يصعد إلى الطابق، تمتد الذراع للطرف البعيد ثم تسحب الأزولا نحو الممر، ويفرغ في مجمّع المدخل.</td></tr>
+<tr><td>توزيع المياه</td><td>خزان رئيسي (يمكن ربطه بحوض البلطي)، مضخة، صاعد لكل نصف، خط تغذية بفوهة لكل حوض، خط تصريف عائد</td><td class="n">2 مضخة، 72 فوهة</td><td>تدوير متقطع يحافظ على العمق 8 سم ويجدد المغذيات؛ حساس مستوى لكل طابق يفتح الصمام آلياً.</td></tr>
+<tr><td>الإنارة</td><td>أشرطة LED نموّ أسفل كل طابق تضيء الطابق الذي تحته + صف علوي</td><td class="n">96 شريطاً</td><td>تشغيل حسب حساس الضوء وجدول يومي؛ الطابق العلوي يستفيد من ضوء الشمس.</td></tr>
+<tr><td>المناخ</td><td>جدار تبريد مبلّل (Pad) في النهاية، 4 مراوح شفط عند المدخل</td><td class="n">1 + 4</td><td>تشتغل آلياً عندما تتجاوز الحرارة 28 م°.</td></tr>
+<tr><td>المراقبة والتحكم</td><td>حساسات حرارة ورطوبة، حرارة الماء، pH، مستوى؛ خزانة PLC أو ESP32 مع شاشة وتطبيق</td><td class="n">6 + 8 + 2</td><td>تسجيل القراءات، إنذار على الهاتف، وتنفيذ قواعد التحكم أدناه.</td></tr>
+</tbody></table>
+</section>
+
+<section class="band" style="padding-top:0">
+<h2>قواعد التحكم الآلي</h2>
+<table class="stack"><thead><tr><th>القراءة</th><th>المجال المناسب</th><th>الإجراء الآلي</th></tr></thead><tbody>
+<tr><td>حرارة الهواء</td><td>20 – 28 م°</td><td>فوق 28: مراوح + جدار تبريد. تحت 18: إغلاق الفتحات وتشغيل التدفئة إن وجدت.</td></tr>
+<tr><td>الرطوبة النسبية</td><td>أعلى من 80%</td><td>تحت 75%: ترذيذ ضبابي فوق الأحواض.</td></tr>
+<tr><td>عمق الماء</td><td>8 – 10 سم</td><td>تحت 7 سم: فتح صمام التغذية للطابق المعني.</td></tr>
+<tr><td>pH الماء</td><td>5.5 – 7</td><td>خارج المجال: إنذار على الهاتف.</td></tr>
+<tr><td>قبل رفع طابق</td><td>—</td><td>تصريف جزئي، ثم تحريك، ثم إعادة الملء.</td></tr>
+<tr><td>الحصاد</td><td>عند تغطية كاملة للسطح</td><td>جمع جزء من الطبقة وترك بادئة للنمو.</td></tr>
+</tbody></table>
+<p class="note">النموذج تصوّر هندسي أولي؛ القراءات والحركة في المشهد محاكاة للعرض فقط.</p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const view=$('#view'),labelsEl=$('#labels');
+if(!window.THREE){$('#load').textContent='تعذّر تحميل مكتبة الرسم ثلاثي الأبعاد.';}
+else{
+$('#load').remove();
+const R=new THREE.WebGLRenderer({antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+view.prepend(R.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xdce9e2);scene.fog=new THREE.Fog(0xdce9e2,90,220);
+const cam=new THREE.PerspectiveCamera(45,1,.1,400);
+const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.495;
+cam.position.set(26,20,-12);ctl.target.set(0,2,22);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a9a80,.75));
+const sun=new THREE.DirectionalLight(0xffffff,.8);sun.position.set(-25,40,10);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-35,right:35,top:35,bottom:-35,far:120});
+sun.target.position.set(0,0,25);scene.add(sun,sun.target);
+const mat=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7,metalness:.1},o));
+const box=(w,h,d,m,x,y,z,p=scene,sh=true)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);b.castShadow=sh;b.receiveShadow=true;p.add(b);return b};
+const cyl=(r,l,m,p=scene)=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,10),m);p.add(c);return c};
+const M={steel:mat(0x9aa5ad,{metalness:.6,roughness:.4}),white:mat(0xf1f3f0),dark:mat(0x3b4447),orange:mat(0xe36b1c),
+ blue:mat(0x2f7fd0,{roughness:.3}),drain:mat(0x4b5258),water:mat(0x3d7d96,{roughness:.15,metalness:.2}),yellow:mat(0xf2b705,{roughness:.5}),
+ led:new THREE.MeshStandardMaterial({color:0xffe6ff,emissive:0xff66dd,emissiveIntensity:1.4}),floor:mat(0xb9bcb5,{roughness:.95}),
+ pad:mat(0xb08a5a,{roughness:1}),sensor:mat(0xffffff),gLed:new THREE.MeshBasicMaterial({color:0x22dd55})};
+// ground & floor
+const g=new THREE.Mesh(new THREE.PlaneGeometry(160,160),mat(0xcdbf97,{roughness:1}));g.rotation.x=-Math.PI/2;g.position.z=25;g.receiveShadow=true;scene.add(g);
+box(8,.06,50,M.floor,0,.03,25,scene,false);
+// greenhouse profile
+const prof=[[-4,0],[-4,4.3]];for(let i=1;i<16;i++){const t=Math.PI-i*Math.PI/16;prof.push([4*Math.cos(t),4.3+1.9*Math.sin(t)])}prof.push([4,4.3],[4,0]);
+const cg=new THREE.BufferGeometry(),pos=[],idx=[];prof.forEach(([x,y])=>pos.push(x,y,0,x,y,50));
+for(let i=0;i<prof.length-1;i++){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}
+cg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));cg.setIndex(idx);cg.computeVertexNormals();
+const coverMat=new THREE.MeshStandardMaterial({color:0xeef8ff,transparent:true,opacity:.17,side:THREE.DoubleSide,depthWrite:false,roughness:.2});
+const cover=new THREE.Group();scene.add(cover);cover.add(new THREE.Mesh(cg,coverMat));
+const sh=new THREE.Shape(prof.map(([x,y])=>new THREE.Vector2(x,y)));
+const sh0=sh.clone();const door=new THREE.Path();door.moveTo(-1,0);door.lineTo(1,0);door.lineTo(1,2.6);door.lineTo(-1,2.6);door.lineTo(-1,0);sh0.holes.push(door);
+const e0=new THREE.Mesh(new THREE.ShapeGeometry(sh0),coverMat),e1=new THREE.Mesh(new THREE.ShapeGeometry(sh),coverMat);e1.position.z=50;cover.add(e0,e1);
+const ribPts=prof.map(([x,y])=>new THREE.Vector3(x,y,0));const ribCurve=new THREE.CatmullRomCurve3(ribPts,false,'centripetal');const ribG=new THREE.TubeGeometry(ribCurve,60,.045,5);
+for(let z=0;z<=50;z+=2.5){const r=new THREE.Mesh(ribG,M.steel);r.position.z=z;r.castShadow=true;cover.add(r)}
+[[-4,4.3],[4,4.3],[0,6.2],[-2.83,5.65],[2.83,5.65]].forEach(([x,y])=>{const c=cyl(.04,50,M.steel,cover);c.rotation.x=Math.PI/2;c.position.set(x,y,25)});
+box(.08,2.6,.08,M.steel,-1,1.3,0,cover);box(.08,2.6,.08,M.steel,1,1.3,0,cover);box(2,.08,.08,M.steel,0,2.6,0,cover);
+// azolla texture
+const cv=document.createElement('canvas');cv.width=cv.height=256;const cx=cv.getContext('2d');cx.fillStyle='#4f9a3a';cx.fillRect(0,0,256,256);
+for(let i=0;i<2600;i++){const v=110+Math.random()*90|0;cx.fillStyle=`rgb(${v*.45|0},${v},${v*.35|0})`;cx.beginPath();cx.arc(Math.random()*256,Math.random()*256,1+Math.random()*3,0,7);cx.fill()}
+const azTex=new THREE.CanvasTexture(cv);azTex.wrapS=azTex.wrapT=THREE.RepeatWrapping;azTex.repeat.set(3,5);
+// racks
+const BASE=[.45,1.35,2.25,3.15],Z0=3,MOD=5,NM=9,RX=[-2.4,2.4];
+const off=[0,0,0,0],cur=[...BASE];const tierG=[[],[]],trays=[],leds=[],flows=[],waterObjs=[];
+const thin=new THREE.Color(0x5f9fae),full=new THREE.Color(0xffffff);
+RX.forEach((rx,si)=>{const s=Math.sign(rx);
+ for(let k=0;k<=NM;k++){const z=Z0+k*MOD;[s*1,s*3.8].forEach(x=>{box(.1,4,.1,M.steel,x,2,z);})}
+ [s*1,s*3.8].forEach(x=>box(.1,.12,45,M.steel,x,4.02,25.5));
+ for(let k=0;k<=NM;k++)box(2.8,.1,.1,M.steel,rx,4.02,Z0+k*MOD);
+ for(let t=0;t<4;t++){box(.5,.28,.35,M.orange,rx+s*(-.9+t*.6),4.25,Z0);} // lift motors
+ box(.06,.06,45,M.dark,rx,4.12,25.5); // drive shaft
+ const pipeV=cyl(.06,3.8,M.blue);pipeV.position.set(s*3.92,1.9,2.6);waterObjs.push(pipeV);
+ const dV=cyl(.06,3.8,M.drain);dV.position.set(s*.9,1.9,2.6);waterObjs.push(dV);
+ for(let t=0;t<4;t++){const G=new THREE.Group();G.position.y=BASE[t];scene.add(G);tierG[si][t]=G;
+  box(.12,.08,45,M.steel,rx-1.4,-.02,25.5,G);box(.12,.08,45,M.steel,rx+1.4,-.02,25.5,G);
+  for(let k=0;k<=NM;k++)[s*1,s*3.8].forEach(x=>box(.2,.1,.2,M.orange,x,0,Z0+k*MOD,G));
+  for(let m=0;m<NM;m++){const zc=Z0+m*MOD+2.5;
+   box(2.8,.04,4.8,M.white,rx,.02,zc,G);box(.04,.2,4.8,M.white,rx-1.38,.12,zc,G);box(.04,.2,4.8,M.white,rx+1.38,.12,zc,G);
+   box(2.8,.2,.04,M.white,rx,.12,zc-2.38,G);box(2.8,.2,.04,M.white,rx,.12,zc+2.38,G);
+   const w=new THREE.Mesh(new THREE.PlaneGeometry(2.72,4.72),M.water);w.rotation.x=-Math.PI/2;w.position.set(rx,.12,zc);G.add(w);
+   const am=new THREE.MeshStandardMaterial({map:azTex,transparent:true,roughness:.9,emissive:0x000000});
+   const a=new THREE.Mesh(new THREE.PlaneGeometry(2.72,4.72),am);a.rotation.x=-Math.PI/2;a.position.set(rx,.135,zc);a.receiveShadow=true;G.add(a);
+   trays.push({si,t,m,mat:am,grow:.85+Math.random()*.15});
+   if(t>0)[-.9,0,.9].forEach(dx=>leds.push(box(.07,.025,4.5,M.led,rx+dx,-.08,zc,G,false)));
+   const nz=cyl(.02,.18,M.blue,G);nz.position.set(rx+s*1.3,.25,zc);waterObjs.push(nz);
+  }
+  const fp=cyl(.035,45.2,M.blue,G);fp.rotation.x=Math.PI/2;fp.position.set(rx+s*1.45,.33,25.5);waterObjs.push(fp);
+  const dp=cyl(.04,45.2,M.drain,G);dp.rotation.x=Math.PI/2;dp.position.set(rx-s*1.45,-.08,25.5);waterObjs.push(dp);
+  const dots=new THREE.InstancedMesh(new THREE.SphereGeometry(.05,6,4),new THREE.MeshBasicMaterial({color:0x8fe3ff}),30);G.add(dots);
+  flows.push({mesh:dots,x:rx+s*1.45,ph:Math.random()});waterObjs.push(dots);
+ }
+ // top LED row
+ for(let m=0;m<NM;m++)[-.9,0,.9].forEach(dx=>leds.push(box(.07,.025,4.5,M.led,rx+dx,3.9,Z0+m*MOD+2.5,scene,false)));
+});
+// floor manifold & tank
+const tank=cyl(.6,1.6,mat(0x2c6e8f,{roughness:.4}));tank.position.set(-3.1,.8,1.3);
+box(.5,.35,.4,M.dark,-2.2,.18,1.3);
+const mp=cyl(.06,7.8,M.blue);mp.rotation.z=Math.PI/2;mp.position.set(0,.08,2.6);waterObjs.push(mp);
+const cab=box(.8,1.8,.45,mat(0x5d6b70),3.35,.9,.6);box(.5,.35,.02,new THREE.MeshBasicMaterial({color:0x40c4ff}),3.35,1.35,.83,scene,false);
+// collection hopper
+box(1.2,.8,.7,mat(0x2f6b3a),0,.4,.6);box(1.1,.05,.6,mat(0x6fbf4e),0,.82,.6,scene,false);
+// fans
+const fans=[];[[-2.6,3.4],[2.6,3.4],[-2.6,1.8],[2.6,1.8]].forEach(([x,y])=>{const r=new THREE.Mesh(new THREE.TorusGeometry(.5,.06,8,24),M.dark);r.position.set(x,y,.05);scene.add(r);
+ const bl=new THREE.Group();bl.position.set(x,y,.08);for(let i=0;i<3;i++){const b=box(.12,.9,.02,M.steel,0,0,0,bl,false);b.rotation.z=i*Math.PI/3*2;b.geometry.translate(0,.22,0)}scene.add(bl);fans.push(bl)});
+const pad=box(7.4,2.2,.12,M.pad,0,1.6,49.85);
+// harvester
+const H=new THREE.Group();scene.add(H);H.position.set(0,0,1.8);
+[-.45,.45].forEach(x=>box(.08,.06,47.5,M.dark,x,.03,24.75));
+box(1.1,.5,1.3,M.yellow,0,.4,0,H);[-.45,.45].forEach(x=>[-.5,.5].forEach(z=>{const w=cyl(.12,.1,M.dark,H);w.rotation.z=Math.PI/2;w.position.set(x,.14,z)}));
+box(.14,4.1,.14,M.steel,0,2.6,-.5,H);
+const bin=box(.9,.5,.8,new THREE.MeshStandardMaterial({color:0xddeee0,transparent:true,opacity:.5}),0,.9,.15,H,false);
+const binFill=box(.86,.46,.76,mat(0x3f8a2e),0,.9,.15,H,false);binFill.scale.y=.01;
+const car=new THREE.Group();H.add(car);car.position.set(0,1,-.5);box(.45,.3,.45,M.yellow,0,0,0,car);
+const arms=[-1,1].map(s=>{const g=new THREE.Group();car.add(g);const ag=new THREE.BoxGeometry(1,.07,.22);ag.translate(.5,0,0);const a=new THREE.Mesh(ag,M.steel);a.scale.x=.3;g.add(a);if(s<0)g.rotation.y=Math.PI;
+ const hd=box(.1,.16,4.4,mat(0x2a5d3a),.3,-.06,0,g);return{a,hd}});
+// sensors
+const sensors=[];[-1,1].forEach(s=>[1,4,7].forEach((k,i)=>{const z=Z0+k*MOD;const b=box(.18,.26,.12,M.sensor,s*3.72,2,z+.12),gl=box(.05,.05,.02,M.gLed,s*3.72,2.08,z+.19,scene,false);sensors.push({mesh:[b,gl],s,z,i,pos:new THREE.Vector3(s*3.72,2.3,z+.12)})}));
+// labels
+const lbs=[];const mk=(txt,v,cls='',grp='n')=>{const e=document.createElement('div');e.className='lb '+cls;e.textContent=txt;labelsEl.appendChild(e);const o={e,v,grp};lbs.push(o);return o};
+mk('خزان المياه / ماء البلطي',new THREE.Vector3(-3.1,2,1.3));mk('خزانة التحكم',new THREE.Vector3(3.35,2.1,.6));
+mk('مجمّع الأزولا',new THREE.Vector3(0,1.2,.9));mk('جدار التبريد',new THREE.Vector3(0,3,49.8));mk('مراوح الشفط',new THREE.Vector3(-2.6,4.1,0));
+mk('محركات الرفع',new THREE.Vector3(2.4,4.6,3));mk('النصف الأيسر',new THREE.Vector3(2.4,4.5,26));mk('النصف الأيمن',new THREE.Vector3(-2.4,4.5,26));
+const hLb=mk('روبوت الحصاد',new THREE.Vector3());
+const tLb=[0,1,2,3].map(t=>mk('الطابق '+(t+1),new THREE.Vector3()));
+sensors.forEach(s=>s.lb=mk('--',s.pos,'s','s'));
+// tier UI
+$('#tiers').innerHTML=BASE.map((b,t)=>`<div class="tier"><span>الطابق ${t+1}</span><input type="range" id="tr${t}" min="-30" max="30" step="5" value="0" aria-label="ارتفاع الطابق ${t+1}"><output id="to${t}">${Math.round(b*100)} سم</output></div>`).join('');
+const clampT=()=>{for(let t=0;t<4;t++){let y=BASE[t]+off[t];const lo=t?BASE[t-1]+off[t-1]+.6:.3,hi=t<3?BASE[t+1]+off[t+1]-.6:3.45;y=Math.min(Math.max(y,lo),hi);off[t]=Math.round((y-BASE[t])*100)/100;$('#tr'+t).value=Math.round(off[t]*100);$('#to'+t).textContent=Math.round(y*100)+' سم'}};
+BASE.forEach((b,t)=>$('#tr'+t).addEventListener('input',e=>{off[t]=e.target.value/100;clampT()}));
+$('#tReset').onclick=()=>{off.fill(0);clampT()};
+// layers
+const bindL=(id,f)=>{const c=$(id);c.onchange=()=>f(c.checked)};
+bindL('#lCover',v=>cover.visible=v);bindL('#lWater',v=>waterObjs.forEach(o=>o.visible=v));
+let ledOn=true;bindL('#lLed',v=>{ledOn=v;leds.forEach(o=>o.material=v?M.led:M.dark);const s=$('#sLed');s.textContent=v?'تعمل':'مطفأة';s.classList.toggle('on',v)});
+bindL('#lSens',v=>{sensors.forEach(s=>s.mesh.forEach(m=>m.visible=v));lbs.filter(l=>l.grp=='s').forEach(l=>l.hide=!v)});
+bindL('#lNames',v=>lbs.filter(l=>l.grp=='n').forEach(l=>l.hide=!v));
+// cameras
+const CAMS=[[[26,20,-12],[0,2,22]],[[0,2.2,2.5],[0,2,30]],[[0,3,-9],[0,2.5,10]],[[0.01,62,25],[0,0,25]]];
+let camTw=null;document.querySelectorAll('.cams button').forEach(b=>b.onclick=()=>{const[p,t]=CAMS[b.dataset.c];camTw={p0:cam.position.clone(),t0:ctl.target.clone(),p:new THREE.Vector3(...p),t:new THREE.Vector3(...t),k:0}});
+// harvest
+let queue=[],step=null,speed=1,kg=0,busy=false;const st=$('#hState');
+const ty=t=>cur[t]+.3;
+$('#hSpeed').onclick=e=>{speed=speed==1?3:speed==3?6:1;e.target.textContent='السرعة ×'+speed};
+$('#hGo').onclick=()=>{if(busy)return;const v=$('#hTier').value,ts=v=='all'?[0,1,2,3]:[+v];queue=[];kg=0;
+ for(let m=0;m<NM;m++){queue.push({k:'z',to:Z0+m*MOD+2.5+.5,msg:`التوجه إلى الوحدة ${m+1}`});
+  ts.forEach(t=>{queue.push({k:'y',t,msg:`الصعود إلى الطابق ${t+1} — الوحدة ${m+1}`});
+   [0,1].forEach(si=>{queue.push({k:'e',si,to:3.55});queue.push({k:'e',si,to:.3,col:{si,t,m}})})})}
+ queue.push({k:'y',to:1,msg:'العودة'},{k:'z',to:1.8,msg:'العودة إلى المجمّع'},{k:'dump',msg:'تفريغ الحاوية'});busy=true;$('#hGo').disabled=true};
+const rate={z:1.6,y:.7,e:1.6};
+function runH(dt){if(!step){if(!queue.length){if(busy){busy=false;$('#hGo').disabled=false;st.textContent=`انتهى: ${kg.toFixed(1)} كغ أُفرغت في المجمّع`}return}
+  step=queue.shift();if(step.msg)st.textContent=step.msg;
+  if(step.k=='z')step.from=H.position.z;if(step.k=='y'){step.from=car.position.y;if(step.t!=null)step.to=ty(step.t)}
+  if(step.k=='e')step.from=arms[step.si].a.scale.x;if(step.k=='dump')step.from=binFill.scale.y,step.to=.01;
+  step.d=Math.max(.3,Math.abs(step.to-step.from)/(rate[step.k]||.5));step.p=0}
+ step.p=Math.min(1,step.p+dt*speed/step.d);const e=step.p<.5?2*step.p*step.p:1-(-2*step.p+2)**2/2,v=step.from+(step.to-step.from)*e;
+ if(step.k=='z')H.position.z=v;else if(step.k=='y')car.position.y=v;else if(step.k=='dump')binFill.scale.y=v;
+ else{const A=arms[step.si];A.a.scale.x=v;A.hd.position.x=v;A.hd.position.y=v>1.2?-.1:-.06}
+ if(step.p>=1){if(step.col){const tr=trays.find(q=>q.si==step.col.si&&q.t==step.col.t&&q.m==step.col.m);tr.grow=.3;kg+=2.69;$('#hKg').textContent=kg.toFixed(1);
+   const f=Math.min(1,kg/100);binFill.scale.y=Math.max(.01,f);binFill.position.y=.67+.23*f;$('#hBin').style.width=f*100+'%'}
+  if(step.k=='dump'){$('#hBin').style.width='0%'}step=null}}
+// climate sim
+let hot=false;$('#hot').onclick=e=>{hot=!hot;e.target.textContent=hot?'إيقاف محاكاة الحر':'محاكاة حرّ الظهيرة'};
+let cool=0,simT=0,acc=0;
+function climate(dt){simT+=dt;cool+=((hot?1:0)-cool)*Math.min(1,dt*.15);
+ let sT=0,sH=0;sensors.forEach((s,j)=>{const base=23+1.2*Math.sin(simT/9+j)+ (1-s.z/50)*1.6;const T=base+(hot?7:0)-(fanOn?3.4*cool:0);const RH=84-(T-23)*1.6+Math.sin(simT/7+j)+(fanOn?4:0);
+  s.T=T;s.RH=Math.max(50,Math.min(95,RH));sT+=T;sH+=s.RH});
+ const aT=sT/sensors.length,aH=sH/sensors.length;fanOn=aT>28||(fanOn&&aT>26.5);
+ acc+=dt;if(acc>.4){acc=0;$('#dT').textContent=aT.toFixed(1)+'°';$('#dH').textContent=aH.toFixed(0)+'%';$('#dW').textContent=(aT-2.5).toFixed(1)+'°';$('#dP').textContent=(6.4+.2*Math.sin(simT/13)).toFixed(1);
+  ['#sFan','#sPad'].forEach(id=>{const e=$(id);e.textContent=fanOn?'تعمل':(id=='#sFan'?'متوقفة':'متوقف');e.classList.toggle('on',fanOn)});
+  sensors.forEach(s=>{s.lb.e.textContent=`${s.T.toFixed(1)}° · ${s.RH.toFixed(0)}%`;s.lb.e.classList.toggle('hot',s.T>28)});
+  pad.material.color.setHex(fanOn?0x7a5a35:0xb08a5a)}}
+let fanOn=false;
+// resize
+const fit=()=>{const w=view.clientWidth,h=view.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};const ro=new ResizeObserver(fit);ro.observe(view);fit();
+const tmpM=new THREE.Matrix4(),v3=new THREE.Vector3(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last=performance.now(),moving=false;clampT();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ // tiers move at motor speed
+ moving=false;for(let t=0;t<4;t++){const tgt=BASE[t]+off[t],d=tgt-cur[t];if(Math.abs(d)>.001){moving=true;cur[t]+=Math.sign(d)*Math.min(Math.abs(d),.25*dt*(reduce?10:1))}tierG[0][t].position.y=tierG[1][t].position.y=cur[t]}
+ $('#tMove').textContent=moving?'الطوابق تتحرك…':'';
+ // flows
+ if(waterObjs[0].visible!==false)flows.forEach(f=>{f.ph=(f.ph+dt*.04)%1;for(let i=0;i<30;i++){const z=3+((i/30+f.ph)%1)*45;tmpM.setPosition(f.x,.33,z);f.mesh.setMatrixAt(i,tmpM)}f.mesh.instanceMatrix.needsUpdate=true});
+ // growth
+ trays.forEach(tr=>{tr.grow=Math.min(1,tr.grow+dt*.004);tr.mat.opacity=.25+.75*tr.grow;tr.mat.color.copy(thin).lerp(full,tr.grow);tr.mat.emissive.setHex(ledOn&&tr.t<3?0x2a0b26:0)});
+ runH(dt);climate(dt);
+ fans.forEach(f=>f.rotation.z+=fanOn?dt*14:0);
+ if(camTw){camTw.k=Math.min(1,camTw.k+dt*1.2);const k=1-(1-camTw.k)**3;cam.position.lerpVectors(camTw.p0,camTw.p,k);ctl.target.lerpVectors(camTw.t0,camTw.t,k);if(camTw.k>=1)camTw=null}
+ ctl.update();R.render(scene,cam);
+ // labels
+ hLb.v.set(H.position.x,4.9,H.position.z);tLb.forEach((l,t)=>l.v.set(2.4,cur[t]+.45,2.7));
+ const w=view.clientWidth,h=view.clientHeight;lbs.forEach(l=>{if(l.hide){l.e.style.display='none';return}v3.copy(l.v).project(cam);
+  if(v3.z>1||Math.abs(v3.x)>1.1||Math.abs(v3.y)>1.1){l.e.style.display='none';return}l.e.style.display='';l.e.style.left=((v3.x+1)/2*w)+'px';l.e.style.top=((1-v3.y)/2*h)+'px';l.e.style.right='auto';l.e.style.transform='translate(-50%,-100%)'});
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>
