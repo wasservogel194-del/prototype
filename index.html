@@ -30,7 +30,7 @@ h3{font-size:18px;margin:0 0 6px}
 .lb{position:absolute;transform:translate(50%,-100%);white-space:nowrap;font-size:13px;padding:3px 8px;border-radius:6px;background:rgba(15,59,44,.88);color:#fff}
 .lb.s{background:rgba(255,255,255,.94);color:#123;border:1px solid #3f8a2e;font-variant-numeric:tabular-nums}
 .lb.s.hot{border-color:#d4380d;color:#a8250a}
-.cams{position:absolute;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px}
+.cams{position:absolute;top:10px;inset-inline-end:10px;display:flex;flex-wrap:wrap;gap:6px}
 .cams button{min-height:36px;padding:4px 12px;border-radius:18px;border:0;background:rgba(255,255,255,.92);color:#0f3b2c;font:500 14px inherit;font-family:inherit;cursor:pointer}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:#0f3b2c;font-size:18px}
 aside{background:var(--card);color:var(--ink);padding:16px;overflow:auto;max-height:min(76vh,760px);border-inline-start:1px solid var(--line)}
@@ -39,7 +39,7 @@ aside section{padding:12px 0;border-bottom:1px solid var(--line)}aside section:l
 .tg label{display:flex;align-items:center;gap:6px;min-height:40px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:15px}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--leaf)}
 .tier{display:grid;grid-template-columns:62px minmax(0,1fr) 64px;align-items:center;gap:8px;font-size:15px}
-.tier output{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tier output{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
 input[type=range]{width:100%;height:36px;accent-color:var(--leaf)}
 select,.btn{min-height:44px;font:500 16px inherit;font-family:inherit;border-radius:8px}
 select{width:100%;padding:0 10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
@@ -55,16 +55,21 @@ select{width:100%;padding:0 10px;border:1px solid var(--line);background:var(--c
 .st{display:inline-block;padding:1px 8px;border-radius:10px;font-size:13px;background:var(--line)}.st.on{background:#d8f0cf;color:#1f5a14}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
-th{font-weight:700;color:var(--mut);font-size:14px}td.n{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-weight:700;color:var(--mut);font-size:14px}td.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
 .warn{border-inline-start:4px solid var(--acc);background:light-dark(#fff8e1,#2a2410);padding:12px 14px;border-radius:6px}
 pre,.scroll{overflow-x:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.langs{display:flex;gap:4px;background:rgba(255,255,255,.1);padding:4px;border-radius:22px}
+.langs button{min-height:36px;min-width:44px;padding:0 12px;border:0;border-radius:18px;background:transparent;color:#eaf4ee;font:500 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.langs button[aria-pressed=true]{background:#fff;color:#0f3b2c}
 @media(max-width:900px){.stage{grid-template-columns:1fr}#view{height:62vh}aside{max-height:none;border:0}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header class="band">
-<a href="/closed-loop/" style="color:#b9d3c3;font-size:14px">← نموذج الدائرة المغلقة أزولا–بلطي</a>
+<div class="top"><a href="/closed-loop/" style="color:#b9d3c3;font-size:14px">← نموذج الدائرة المغلقة أزولا–بلطي</a>
+<div class="langs" role="group" aria-label="Language"><button data-l="ar">العربية</button><button data-l="fr">Français</button><button data-l="en">English</button></div></div>
 <h1>بيت بلاستيكي ذكي لزراعة الأزولا — 4 طوابق متحركة</h1>
 <div style="color:#b9d3c3">50 م طولاً × 8 م عرضاً، مقسوم بالعرض إلى نصفين (يمين ويسار) بممر خدمة مركزي يسير فيه روبوت الحصاد.</div>
 <div class="kpis">
@@ -76,7 +81,7 @@ pre,.scroll{overflow-x:auto}
 </header>
 
 <div class="stage">
-<div id="view"><div id="load">جارٍ تحميل النموذج ثلاثي الأبعاد…</div><div id="labels"></div>
+<div id="view"><div id="load">جارٍ تحميل النموذج ثلاثي الأبعاد…</div><div id="labels" data-dyn></div>
 <div class="cams"><button data-c="0">منظر عام</button><button data-c="1">داخل الممر</button><button data-c="2">مقطع عرضي</button><button data-c="3">من الأعلى</button></div>
 </div>
 <aside>
@@ -88,12 +93,12 @@ pre,.scroll{overflow-x:auto}
 <label><input type="checkbox" id="lNames" checked>أسماء الأجزاء</label>
 </div></section>
 <section><h3>رفع وخفض الطوابق</h3><div class="note">كل طابق يتحرك على رافعات لولبية في الأعمدة (المدى ±30 سم، مع حد أدنى 60 سم بين الطوابق).</div>
-<div id="tiers"></div>
-<div class="row"><button class="btn g" id="tReset">إعادة الضبط</button><span id="tMove" class="note"></span></div></section>
+<div id="tiers" data-dyn></div>
+<div class="row"><button class="btn g" id="tReset">إعادة الضبط</button><span id="tMove" data-dyn class="note"></span></div></section>
 <section><h3>آلة جمع الأزولا</h3>
 <select id="hTier"><option value="0">الطابق 1</option><option value="1">الطابق 2</option><option value="2">الطابق 3</option><option value="3" selected>الطابق 4</option><option value="all">كل الطوابق</option></select>
-<div class="row"><button class="btn y" id="hGo">بدء الحصاد</button><button class="btn g" id="hSpeed">السرعة ×1</button></div>
-<div class="note" id="hState" style="margin-top:8px">جاهزة في محطة التفريغ</div>
+<div class="row"><button class="btn y" id="hGo">بدء الحصاد</button><button class="btn g" id="hSpeed" data-dyn>السرعة ×1</button></div>
+<div class="note" id="hState" data-dyn style="margin-top:8px">جاهزة في محطة التفريغ</div>
 <div class="meter"><i id="hBin"></i></div>
 <div class="note">المحصول في هذه الجولة: <b id="hKg">0.0</b> كغ</div></section>
 <section><h3>المراقبة والمناخ <span class="note">(قيم محاكاة)</span></h3>
@@ -103,8 +108,8 @@ pre,.scroll{overflow-x:auto}
 <div><small>حرارة الماء</small><b id="dW">--</b></div>
 <div><small>pH الماء</small><b id="dP">--</b></div>
 </div>
-<div class="row" style="font-size:14px">مراوح الشفط <span class="st" id="sFan">متوقفة</span> جدار التبريد <span class="st" id="sPad">متوقف</span> الإنارة <span class="st on" id="sLed">تعمل</span></div>
-<div class="row"><button class="btn g" id="hot">محاكاة حرّ الظهيرة</button></div></section>
+<div class="row" style="font-size:14px">مراوح الشفط <span class="st" id="sFan" data-dyn>متوقفة</span> جدار التبريد <span class="st" id="sPad" data-dyn>متوقف</span> الإنارة <span class="st on" id="sLed" data-dyn>تعمل</span></div>
+<div class="row"><button class="btn g" id="hot" data-dyn>محاكاة حرّ الظهيرة</button></div></section>
 </aside>
 </div>
 
@@ -172,8 +177,177 @@ pre,.scroll{overflow-x:auto}
 <script>
 {
 const $=s=>document.querySelector(s);
+const D={
+"← نموذج الدائرة المغلقة أزولا–بلطي":["← Modèle du circuit fermé azolla–tilapia","← Azolla–tilapia closed-loop model"],
+"بيت بلاستيكي ذكي لزراعة الأزولا — 4 طوابق متحركة":["Serre intelligente pour l'azolla — 4 étages mobiles","Smart greenhouse for azolla — 4 movable tiers"],
+"50 م طولاً × 8 م عرضاً، مقسوم بالعرض إلى نصفين (يمين ويسار) بممر خدمة مركزي يسير فيه روبوت الحصاد.":["50 m de long × 8 m de large, divisée en deux moitiés (droite et gauche) par une allée centrale où circule le robot de récolte.","50 m long × 8 m wide, split into two halves (right and left) by a central aisle where the harvesting robot runs."],
+"حوضاً (2 × 9 × 4)":["bacs (2 × 9 × 4)","trays (2 × 9 × 4)"],
+"968 م²":["968 m²","968 m²"],
+"مساحة سطح مائي":["de surface d'eau","of water surface"],
+"≈ 194 كغ/يوم":["≈ 194 kg/jour","≈ 194 kg/day"],
+"على فرض 200 غ/م²/يوم":["pour 200 g/m²/jour","assuming 200 g/m²/day"],
+"≈ 6,770 دج/يوم":["≈ 6 770 DA/jour","≈ 6,770 DZD/day"],
+"على فرض 35 دج/كغ":["pour 35 DA/kg","assuming 35 DZD/kg"],
+"جارٍ تحميل النموذج ثلاثي الأبعاد…":["Chargement du modèle 3D…","Loading the 3D model…"],
+"تعذّر تحميل مكتبة الرسم ثلاثي الأبعاد.":["Impossible de charger la bibliothèque 3D.","Could not load the 3D library."],
+"منظر عام":["Vue d'ensemble","Overview"],
+"داخل الممر":["Dans l'allée","In the aisle"],
+"مقطع عرضي":["Coupe transversale","Cross-section"],
+"من الأعلى":["Vue de dessus","Top view"],
+"طبقات العرض":["Calques","Layers"],
+"الغطاء البلاستيكي":["Film plastique","Plastic cover"],
+"شبكة المياه":["Réseau d'eau","Water network"],
+"الإنارة LED":["Éclairage LED","LED lighting"],
+"الحساسات":["Capteurs","Sensors"],
+"أسماء الأجزاء":["Noms des éléments","Part names"],
+"رفع وخفض الطوابق":["Monter et descendre les étages","Raise and lower the tiers"],
+"كل طابق يتحرك على رافعات لولبية في الأعمدة (المدى ±30 سم، مع حد أدنى 60 سم بين الطوابق).":["Chaque étage se déplace sur des vérins à vis dans les poteaux (course ±30 cm, au moins 60 cm entre étages).","Each tier moves on screw jacks in the posts (±30 cm travel, at least 60 cm between tiers)."],
+"إعادة الضبط":["Réinitialiser","Reset"],
+"آلة جمع الأزولا":["Machine de récolte de l'azolla","Azolla harvesting machine"],
+"الطابق 1":["Étage 1","Tier 1"],"الطابق 2":["Étage 2","Tier 2"],"الطابق 3":["Étage 3","Tier 3"],"الطابق 4":["Étage 4","Tier 4"],
+"الطابق":["Étage","Tier"],
+"كل الطوابق":["Tous les étages","All tiers"],
+"بدء الحصاد":["Lancer la récolte","Start harvest"],
+"السرعة ×":["Vitesse ×","Speed ×"],
+"جاهزة في محطة التفريغ":["Prête à la station de déchargement","Ready at the unloading station"],
+"المحصول في هذه الجولة:":["Récolte de ce passage :","Harvest this run:"],
+"كغ":["kg","kg"],
+"سم":["cm","cm"],
+"المراقبة والمناخ":["Suivi et climat","Monitoring and climate"],
+"(قيم محاكاة)":["(valeurs simulées)","(simulated values)"],
+"متوسط الحرارة":["Température moyenne","Average temperature"],
+"متوسط الرطوبة":["Humidité moyenne","Average humidity"],
+"حرارة الماء":["Température de l'eau","Water temperature"],
+"pH الماء":["pH de l'eau","Water pH"],
+"مراوح الشفط":["Extracteurs","Exhaust fans"],
+"متوقفة":["à l'arrêt","off"],
+"جدار التبريد":["Mur de refroidissement","Cooling wall"],
+"متوقف":["à l'arrêt","off"],
+"الإنارة":["Éclairage","Lighting"],
+"تعمل":["en marche","on"],
+"مطفأة":["éteint","off"],
+"محاكاة حرّ الظهيرة":["Simuler la chaleur de midi","Simulate midday heat"],
+"إيقاف محاكاة الحر":["Arrêter la simulation","Stop heat simulation"],
+"الطوابق تتحرك…":["Les étages bougent…","Tiers moving…"],
+"التوجه إلى الوحدة":["Vers le module","Heading to module"],
+"الصعود إلى الطابق":["Montée à l'étage","Rising to tier"],
+"الوحدة":["module","module"],
+"العودة":["Retour","Returning"],
+"العودة إلى المجمّع":["Retour au collecteur","Back to the collector"],
+"تفريغ الحاوية":["Vidage du bac","Emptying the bin"],
+"انتهى:":["Terminé :","Done:"],
+"كغ أُفرغت في المجمّع":["kg déchargés dans le collecteur","kg unloaded into the collector"],
+"خزان المياه / ماء البلطي":["Réservoir / eau de tilapia","Water tank / tilapia water"],
+"خزانة التحكم":["Armoire de commande","Control cabinet"],
+"مجمّع الأزولا":["Collecteur d'azolla","Azolla collector"],
+"محركات الرفع":["Moteurs de levage","Lift motors"],
+"النصف الأيسر":["Moitié gauche","Left half"],
+"النصف الأيمن":["Moitié droite","Right half"],
+"روبوت الحصاد":["Robot de récolte","Harvesting robot"],
+"المواصفات والتقسيم":["Caractéristiques et disposition","Specifications and layout"],
+"الأبعاد":["Dimensions","Dimensions"],
+"الطول × العرض":["Longueur × largeur","Length × width"],
+"50 × 8 م":["50 × 8 m","50 × 8 m"],
+"ارتفاع الجدار الجانبي / القمة":["Hauteur paroi / faîtage","Side wall / ridge height"],
+"4.3 / 6.2 م":["4,3 / 6,2 m","4.3 / 6.2 m"],
+"ممر الخدمة المركزي":["Allée centrale de service","Central service aisle"],
+"2.0 م":["2,0 m","2.0 m"],
+"عرض كل نصف (رفّ)":["Largeur de chaque moitié (rayonnage)","Width of each half (rack)"],
+"2.8 م":["2,8 m","2.8 m"],
+"منطقة الدخول والتحكم":["Zone d'entrée et de commande","Entrance and control zone"],
+"3.0 م":["3,0 m","3.0 m"],
+"منطقة جدار التبريد":["Zone du mur de refroidissement","Cooling wall zone"],
+"وحدات على طول كل نصف":["Modules le long de chaque moitié","Modules along each half"],
+"9 × 5 م":["9 × 5 m","9 × 5 m"],
+"مقاس الحوض":["Dimensions d'un bac","Tray size"],
+"4.8 × 2.8 × 0.2 م":["4,8 × 2,8 × 0,2 m","4.8 × 2.8 × 0.2 m"],
+"ارتفاع الطوابق (افتراضي)":["Hauteur des étages (par défaut)","Tier heights (default)"],
+"45 / 135 / 225 / 315 سم":["45 / 135 / 225 / 315 cm","45 / 135 / 225 / 315 cm"],
+"الطاقة الإنتاجية":["Capacité de production","Production capacity"],
+"مساحة الحوض":["Surface d'un bac","Tray area"],
+"13.44 م²":["13,44 m²","13.44 m²"],
+"عدد الأحواض":["Nombre de bacs","Number of trays"],
+"إجمالي السطح المزروع":["Surface cultivée totale","Total growing surface"],
+"967.7 م²":["967,7 m²","967.7 m²"],
+"الإنتاج اليومي (200 غ/م²)":["Production quotidienne (200 g/m²)","Daily output (200 g/m²)"],
+"193.5 كغ":["193,5 kg","193.5 kg"],
+"الإنتاج الشهري (30 يوماً)":["Production mensuelle (30 jours)","Monthly output (30 days)"],
+"≈ 5.8 طن":["≈ 5,8 t","≈ 5.8 t"],
+"الإيراد اليومي (35 دج/كغ)":["Revenu quotidien (35 DA/kg)","Daily revenue (35 DZD/kg)"],
+"≈ 6,773 دج":["≈ 6 773 DA","≈ 6,773 DZD"],
+"الإيراد الشهري":["Revenu mensuel","Monthly revenue"],
+"≈ 203,000 دج":["≈ 203 000 DA","≈ 203,000 DZD"],
+"الأرقام مبنية على مردود 200 غ/م²/يوم وسعر 35 دج/كغ؛ المردود الفعلي يتغيّر مع الحرارة والإضاءة والتغذية، والطوابق السفلية تعتمد أكثر على LED.":["Chiffres basés sur un rendement de 200 g/m²/jour et un prix de 35 DA/kg ; le rendement réel varie avec la température, la lumière et les nutriments, et les étages inférieurs dépendent davantage des LED.","Figures assume 200 g/m²/day and 35 DZD/kg; real yield varies with temperature, light and nutrients, and the lower tiers rely more on LEDs."],
+"الحمولة الإنشائية":["Charge structurelle","Structural load"],
+"عمق الماء التصميمي":["Profondeur d'eau de conception","Design water depth"],
+"8 سم":["8 cm","8 cm"],
+"وزن الماء في الحوض":["Poids de l'eau par bac","Water weight per tray"],
+"≈ 1.08 طن":["≈ 1,08 t","≈ 1.08 t"],
+"طابق واحد في نصف واحد":["Un étage d'une moitié","One tier of one half"],
+"≈ 9.7 طن":["≈ 9,7 t","≈ 9.7 t"],
+"حمولة كل حامل رفع":["Charge par support de levage","Load per lift bracket"],
+"≈ 0.5 طن":["≈ 0,5 t","≈ 0.5 t"],
+"إجمالي ماء البيت":["Eau totale de la serre","Total water in the greenhouse"],
+"≈ 77 طناً":["≈ 77 t","≈ 77 t"],
+"الرفع يتم والحوض نصف مُفرَّغ (صمام تصريف آلي قبل الحركة)، والرافعات اللولبية بقدرة 1 طن لكل عمود، والأعمدة على قواعد خرسانية. هذا يحتاج اعتماد مهندس إنشائي قبل التنفيذ.":["Le levage se fait bac à moitié vidé (vanne de vidange automatique avant le mouvement), avec des vérins à vis de 1 t par poteau et des poteaux sur semelles en béton. À faire valider par un ingénieur structure avant réalisation.","Lifting happens with trays half-drained (automatic drain valve before moving), using 1 t screw jacks per post on concrete footings. This needs sign-off from a structural engineer before building."],
+"الأنظمة الستة":["Les six systèmes","The six systems"],
+"النظام":["Système","System"],
+"المكوّنات":["Composants","Components"],
+"الكمية":["Quantité","Quantity"],
+"طريقة العمل":["Fonctionnement","How it works"],
+"الرفع والخفض":["Levage","Lifting"],
+"رافعات لولبية على الأعمدة + محرك مع عمود نقل لكل طابق":["Vérins à vis sur les poteaux + un moteur avec arbre de transmission par étage","Screw jacks on the posts + one motor with drive shaft per tier"],
+"8 محركات، 160 حاملاً":["8 moteurs, 160 supports","8 motors, 160 brackets"],
+"يرفع الطابق كاملاً لضبط بعد الإنارة أو لإتاحة الحصاد والصيانة؛ حساسات نهاية الشوط تمنع التصادم.":["Soulève l'étage entier pour régler la distance aux LED ou faciliter récolte et entretien ; des fins de course évitent les collisions.","Raises a whole tier to adjust LED distance or allow harvesting and maintenance; limit switches prevent collisions."],
+"آلة الجمع":["Machine de récolte","Harvester"],
+"روبوت على سكتين في الممر، صاري عمودي، ذراعان تلسكوبيان بمكشطة 4.4 م، حاوية وتصفية":["Robot sur deux rails dans l'allée, mât vertical, deux bras télescopiques avec raclette de 4,4 m, bac et égouttage","Robot on two rails in the aisle, vertical mast, two telescopic arms with a 4.4 m skimmer, bin and drainer"],
+"يقف أمام كل وحدة، يصعد إلى الطابق، تمتد الذراع للطرف البعيد ثم تسحب الأزولا نحو الممر، ويفرغ في مجمّع المدخل.":["S'arrête devant chaque module, monte à l'étage, le bras s'étend jusqu'au bord opposé puis ramène l'azolla vers l'allée, et vide dans le collecteur de l'entrée.","Stops at each module, rises to the tier, extends the arm to the far edge then pulls the azolla toward the aisle, and empties into the collector at the entrance."],
+"توزيع المياه":["Distribution d'eau","Water distribution"],
+"خزان رئيسي (يمكن ربطه بحوض البلطي)، مضخة، صاعد لكل نصف، خط تغذية بفوهة لكل حوض، خط تصريف عائد":["Réservoir principal (raccordable au bassin de tilapia), pompe, colonne par moitié, ligne d'alimentation avec une buse par bac, ligne de retour","Main tank (can be linked to the tilapia pond), pump, riser per half, feed line with one nozzle per tray, return drain line"],
+"2 مضخة، 72 فوهة":["2 pompes, 72 buses","2 pumps, 72 nozzles"],
+"تدوير متقطع يحافظ على العمق 8 سم ويجدد المغذيات؛ حساس مستوى لكل طابق يفتح الصمام آلياً.":["Recirculation intermittente qui maintient 8 cm de profondeur et renouvelle les nutriments ; un capteur de niveau par étage ouvre la vanne automatiquement.","Intermittent recirculation keeps depth at 8 cm and refreshes nutrients; a level sensor per tier opens the valve automatically."],
+"أشرطة LED نموّ أسفل كل طابق تضيء الطابق الذي تحته + صف علوي":["Barres LED horticoles sous chaque étage, éclairant l'étage du dessous + une rangée en haut","Grow-LED bars under each tier lighting the tier below + a top row"],
+"96 شريطاً":["96 barres","96 bars"],
+"تشغيل حسب حساس الضوء وجدول يومي؛ الطابق العلوي يستفيد من ضوء الشمس.":["Allumage selon un capteur de lumière et un horaire ; l'étage supérieur profite du soleil.","Switched by a light sensor and daily schedule; the top tier gets sunlight."],
+"المناخ":["Climat","Climate"],
+"جدار تبريد مبلّل (Pad) في النهاية، 4 مراوح شفط عند المدخل":["Mur de refroidissement humide (pad) au fond, 4 extracteurs à l'entrée","Wet cooling pad at the far end, 4 exhaust fans at the entrance"],
+"تشتغل آلياً عندما تتجاوز الحرارة 28 م°.":["Démarrage automatique au-delà de 28 °C.","Start automatically above 28 °C."],
+"المراقبة والتحكم":["Suivi et commande","Monitoring and control"],
+"حساسات حرارة ورطوبة، حرارة الماء، pH، مستوى؛ خزانة PLC أو ESP32 مع شاشة وتطبيق":["Capteurs température et humidité, température de l'eau, pH, niveau ; armoire PLC ou ESP32 avec écran et application","Temperature and humidity, water temperature, pH and level sensors; PLC or ESP32 cabinet with screen and app"],
+"تسجيل القراءات، إنذار على الهاتف، وتنفيذ قواعد التحكم أدناه.":["Enregistrement des mesures, alertes sur le téléphone et application des règles ci-dessous.","Logs readings, sends phone alerts and runs the control rules below."],
+"قواعد التحكم الآلي":["Règles de commande automatique","Automatic control rules"],
+"القراءة":["Mesure","Reading"],
+"المجال المناسب":["Plage cible","Target range"],
+"الإجراء الآلي":["Action automatique","Automatic action"],
+"حرارة الهواء":["Température de l'air","Air temperature"],
+"20 – 28 م°":["20 – 28 °C","20 – 28 °C"],
+"فوق 28: مراوح + جدار تبريد. تحت 18: إغلاق الفتحات وتشغيل التدفئة إن وجدت.":["Au-dessus de 28 : extracteurs + mur de refroidissement. Sous 18 : fermeture des ouvrants et chauffage s'il existe.","Above 28: fans + cooling wall. Below 18: close vents and run heating if available."],
+"الرطوبة النسبية":["Humidité relative","Relative humidity"],
+"أعلى من 80%":["Plus de 80 %","Above 80%"],
+"تحت 75%: ترذيذ ضبابي فوق الأحواض.":["Sous 75 % : brumisation au-dessus des bacs.","Below 75%: misting over the trays."],
+"عمق الماء":["Profondeur d'eau","Water depth"],
+"8 – 10 سم":["8 – 10 cm","8 – 10 cm"],
+"تحت 7 سم: فتح صمام التغذية للطابق المعني.":["Sous 7 cm : ouverture de la vanne de l'étage concerné.","Below 7 cm: open the feed valve for that tier."],
+"خارج المجال: إنذار على الهاتف.":["Hors plage : alerte sur le téléphone.","Out of range: phone alert."],
+"قبل رفع طابق":["Avant de lever un étage","Before lifting a tier"],
+"تصريف جزئي، ثم تحريك، ثم إعادة الملء.":["Vidange partielle, déplacement, puis remplissage.","Partial drain, move, then refill."],
+"الحصاد":["Récolte","Harvest"],
+"عند تغطية كاملة للسطح":["Quand la surface est entièrement couverte","When the surface is fully covered"],
+"جمع جزء من الطبقة وترك بادئة للنمو.":["Prélever une partie de la couche et laisser un inoculum pour la repousse.","Harvest part of the mat and leave a starter for regrowth."],
+"النموذج تصوّر هندسي أولي؛ القراءات والحركة في المشهد محاكاة للعرض فقط.":["Ce modèle est un concept d'ingénierie préliminaire ; les mesures et mouvements de la scène sont simulés.","This model is a preliminary engineering concept; scene readings and motion are simulated for display only."]
+};
+
+const TITLE={ar:'بيت أزولا ذكي ثلاثي الأبعاد',fr:'Serre intelligente azolla 3D',en:'Smart azolla greenhouse 3D'},LI={fr:0,en:1};
+let lang='ar';try{const q=localStorage.getItem('lang');if(TITLE[q])lang=q}catch(e){}
+const tr=s=>lang=='ar'?s:((D[s]||[])[LI[lang]]??s);
+let refreshDyn=()=>{};
+const walk=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('script,style,[data-dyn]')?2:1});let n;
+ while(n=w.nextNode()){if(n.__ar===undefined)n.__ar=/[؀-ۿ]/.test(n.nodeValue)?n.nodeValue:null;if(n.__ar===null)continue;const t=n.__ar.trim();n.nodeValue=n.__ar.replace(t,tr(t))}};
+function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){}document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';document.title=TITLE[l];
+ walk();document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));refreshDyn()}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 const view=$('#view'),labelsEl=$('#labels');
-if(!window.THREE){$('#load').textContent='تعذّر تحميل مكتبة الرسم ثلاثي الأبعاد.';}
+if(!window.THREE){$('#load').textContent=tr('تعذّر تحميل مكتبة الرسم ثلاثي الأبعاد.');}
 else{
 $('#load').remove();
 const R=new THREE.WebGLRenderer({antialias:true});
@@ -272,7 +446,7 @@ const arms=[-1,1].map(s=>{const g=new THREE.Group();car.add(g);const ag=new THRE
 // sensors
 const sensors=[];[-1,1].forEach(s=>[1,4,7].forEach((k,i)=>{const z=Z0+k*MOD;const b=box(.18,.26,.12,M.sensor,s*3.72,2,z+.12),gl=box(.05,.05,.02,M.gLed,s*3.72,2.08,z+.19,scene,false);sensors.push({mesh:[b,gl],s,z,i,pos:new THREE.Vector3(s*3.72,2.3,z+.12)})}));
 // labels
-const lbs=[];const mk=(txt,v,cls='',grp='n')=>{const e=document.createElement('div');e.className='lb '+cls;e.textContent=txt;labelsEl.appendChild(e);const o={e,v,grp};lbs.push(o);return o};
+const lbs=[];const mk=(txt,v,cls='',grp='n')=>{const e=document.createElement('div');e.className='lb '+cls;e.textContent=tr(txt);labelsEl.appendChild(e);const o={e,v,grp,k:txt};lbs.push(o);return o};
 mk('خزان المياه / ماء البلطي',new THREE.Vector3(-3.1,2,1.3));mk('خزانة التحكم',new THREE.Vector3(3.35,2.1,.6));
 mk('مجمّع الأزولا',new THREE.Vector3(0,1.2,.9));mk('جدار التبريد',new THREE.Vector3(0,3,49.8));mk('مراوح الشفط',new THREE.Vector3(-2.6,4.1,0));
 mk('محركات الرفع',new THREE.Vector3(2.4,4.6,3));mk('النصف الأيسر',new THREE.Vector3(2.4,4.5,26));mk('النصف الأيمن',new THREE.Vector3(-2.4,4.5,26));
@@ -280,31 +454,31 @@ const hLb=mk('روبوت الحصاد',new THREE.Vector3());
 const tLb=[0,1,2,3].map(t=>mk('الطابق '+(t+1),new THREE.Vector3()));
 sensors.forEach(s=>s.lb=mk('--',s.pos,'s','s'));
 // tier UI
-$('#tiers').innerHTML=BASE.map((b,t)=>`<div class="tier"><span>الطابق ${t+1}</span><input type="range" id="tr${t}" min="-30" max="30" step="5" value="0" aria-label="ارتفاع الطابق ${t+1}"><output id="to${t}">${Math.round(b*100)} سم</output></div>`).join('');
-const clampT=()=>{for(let t=0;t<4;t++){let y=BASE[t]+off[t];const lo=t?BASE[t-1]+off[t-1]+.6:.3,hi=t<3?BASE[t+1]+off[t+1]-.6:3.45;y=Math.min(Math.max(y,lo),hi);off[t]=Math.round((y-BASE[t])*100)/100;$('#tr'+t).value=Math.round(off[t]*100);$('#to'+t).textContent=Math.round(y*100)+' سم'}};
+$('#tiers').innerHTML=BASE.map((b,t)=>`<div class="tier"><span class="tn">${tr('الطابق')} ${t+1}</span><input type="range" id="tr${t}" min="-30" max="30" step="5" value="0" aria-label="ارتفاع الطابق ${t+1}"><output id="to${t}">${Math.round(b*100)} ${tr('سم')}</output></div>`).join('');
+const clampT=()=>{for(let t=0;t<4;t++){let y=BASE[t]+off[t];const lo=t?BASE[t-1]+off[t-1]+.6:.3,hi=t<3?BASE[t+1]+off[t+1]-.6:3.45;y=Math.min(Math.max(y,lo),hi);off[t]=Math.round((y-BASE[t])*100)/100;$('#tr'+t).value=Math.round(off[t]*100);$('#to'+t).textContent=Math.round(y*100)+' '+tr('سم')}};
 BASE.forEach((b,t)=>$('#tr'+t).addEventListener('input',e=>{off[t]=e.target.value/100;clampT()}));
 $('#tReset').onclick=()=>{off.fill(0);clampT()};
 // layers
 const bindL=(id,f)=>{const c=$(id);c.onchange=()=>f(c.checked)};
 bindL('#lCover',v=>cover.visible=v);bindL('#lWater',v=>waterObjs.forEach(o=>o.visible=v));
-let ledOn=true;bindL('#lLed',v=>{ledOn=v;leds.forEach(o=>o.material=v?M.led:M.dark);const s=$('#sLed');s.textContent=v?'تعمل':'مطفأة';s.classList.toggle('on',v)});
+let ledOn=true;bindL('#lLed',v=>{ledOn=v;leds.forEach(o=>o.material=v?M.led:M.dark);const s=$('#sLed');s.textContent=tr(v?'تعمل':'مطفأة');s.classList.toggle('on',v)});
 bindL('#lSens',v=>{sensors.forEach(s=>s.mesh.forEach(m=>m.visible=v));lbs.filter(l=>l.grp=='s').forEach(l=>l.hide=!v)});
 bindL('#lNames',v=>lbs.filter(l=>l.grp=='n').forEach(l=>l.hide=!v));
 // cameras
 const CAMS=[[[26,20,-12],[0,2,22]],[[0,2.2,2.5],[0,2,30]],[[0,3,-9],[0,2.5,10]],[[0.01,62,25],[0,0,25]]];
 let camTw=null;document.querySelectorAll('.cams button').forEach(b=>b.onclick=()=>{const[p,t]=CAMS[b.dataset.c];camTw={p0:cam.position.clone(),t0:ctl.target.clone(),p:new THREE.Vector3(...p),t:new THREE.Vector3(...t),k:0}});
 // harvest
-let queue=[],step=null,speed=1,kg=0,busy=false;const st=$('#hState');
+let queue=[],step=null,speed=1,kg=0,busy=false;const st=$('#hState');let lastMsg=()=>tr('جاهزة في محطة التفريغ');
 const ty=t=>cur[t]+.3;
-$('#hSpeed').onclick=e=>{speed=speed==1?3:speed==3?6:1;e.target.textContent='السرعة ×'+speed};
+$('#hSpeed').onclick=e=>{speed=speed==1?3:speed==3?6:1;e.target.textContent=tr('السرعة ×')+speed};
 $('#hGo').onclick=()=>{if(busy)return;const v=$('#hTier').value,ts=v=='all'?[0,1,2,3]:[+v];queue=[];kg=0;
- for(let m=0;m<NM;m++){queue.push({k:'z',to:Z0+m*MOD+2.5+.5,msg:`التوجه إلى الوحدة ${m+1}`});
-  ts.forEach(t=>{queue.push({k:'y',t,msg:`الصعود إلى الطابق ${t+1} — الوحدة ${m+1}`});
+ for(let m=0;m<NM;m++){queue.push({k:'z',to:Z0+m*MOD+2.5+.5,msg:()=>`${tr('التوجه إلى الوحدة')} ${m+1}`});
+  ts.forEach(t=>{queue.push({k:'y',t,msg:()=>`${tr('الصعود إلى الطابق')} ${t+1} — ${tr('الوحدة')} ${m+1}`});
    [0,1].forEach(si=>{queue.push({k:'e',si,to:3.55});queue.push({k:'e',si,to:.3,col:{si,t,m}})})})}
- queue.push({k:'y',to:1,msg:'العودة'},{k:'z',to:1.8,msg:'العودة إلى المجمّع'},{k:'dump',msg:'تفريغ الحاوية'});busy=true;$('#hGo').disabled=true};
+ queue.push({k:'y',to:1,msg:()=>tr('العودة')},{k:'z',to:1.8,msg:()=>tr('العودة إلى المجمّع')},{k:'dump',msg:()=>tr('تفريغ الحاوية')});busy=true;$('#hGo').disabled=true};
 const rate={z:1.6,y:.7,e:1.6};
-function runH(dt){if(!step){if(!queue.length){if(busy){busy=false;$('#hGo').disabled=false;st.textContent=`انتهى: ${kg.toFixed(1)} كغ أُفرغت في المجمّع`}return}
-  step=queue.shift();if(step.msg)st.textContent=step.msg;
+function runH(dt){if(!step){if(!queue.length){if(busy){busy=false;$('#hGo').disabled=false;lastMsg=()=>`${tr('انتهى:')} ${kg.toFixed(1)} ${tr('كغ أُفرغت في المجمّع')}`;st.textContent=lastMsg()}return}
+  step=queue.shift();if(step.msg){lastMsg=step.msg;st.textContent=step.msg()}
   if(step.k=='z')step.from=H.position.z;if(step.k=='y'){step.from=car.position.y;if(step.t!=null)step.to=ty(step.t)}
   if(step.k=='e')step.from=arms[step.si].a.scale.x;if(step.k=='dump')step.from=binFill.scale.y,step.to=.01;
   step.d=Math.max(.3,Math.abs(step.to-step.from)/(rate[step.k]||.5));step.p=0}
@@ -315,14 +489,14 @@ function runH(dt){if(!step){if(!queue.length){if(busy){busy=false;$('#hGo').disa
    const f=Math.min(1,kg/100);binFill.scale.y=Math.max(.01,f);binFill.position.y=.67+.23*f;$('#hBin').style.width=f*100+'%'}
   if(step.k=='dump'){$('#hBin').style.width='0%'}step=null}}
 // climate sim
-let hot=false;$('#hot').onclick=e=>{hot=!hot;e.target.textContent=hot?'إيقاف محاكاة الحر':'محاكاة حرّ الظهيرة'};
+let hot=false;$('#hot').onclick=e=>{hot=!hot;e.target.textContent=tr(hot?'إيقاف محاكاة الحر':'محاكاة حرّ الظهيرة')};
 let cool=0,simT=0,acc=0;
 function climate(dt){simT+=dt;cool+=((hot?1:0)-cool)*Math.min(1,dt*.15);
  let sT=0,sH=0;sensors.forEach((s,j)=>{const base=23+1.2*Math.sin(simT/9+j)+ (1-s.z/50)*1.6;const T=base+(hot?7:0)-(fanOn?3.4*cool:0);const RH=84-(T-23)*1.6+Math.sin(simT/7+j)+(fanOn?4:0);
   s.T=T;s.RH=Math.max(50,Math.min(95,RH));sT+=T;sH+=s.RH});
  const aT=sT/sensors.length,aH=sH/sensors.length;fanOn=aT>28||(fanOn&&aT>26.5);
  acc+=dt;if(acc>.4){acc=0;$('#dT').textContent=aT.toFixed(1)+'°';$('#dH').textContent=aH.toFixed(0)+'%';$('#dW').textContent=(aT-2.5).toFixed(1)+'°';$('#dP').textContent=(6.4+.2*Math.sin(simT/13)).toFixed(1);
-  ['#sFan','#sPad'].forEach(id=>{const e=$(id);e.textContent=fanOn?'تعمل':(id=='#sFan'?'متوقفة':'متوقف');e.classList.toggle('on',fanOn)});
+  ['#sFan','#sPad'].forEach(id=>{const e=$(id);e.textContent=tr(fanOn?'تعمل':(id=='#sFan'?'متوقفة':'متوقف'));e.classList.toggle('on',fanOn)});
   sensors.forEach(s=>{s.lb.e.textContent=`${s.T.toFixed(1)}° · ${s.RH.toFixed(0)}%`;s.lb.e.classList.toggle('hot',s.T>28)});
   pad.material.color.setHex(fanOn?0x7a5a35:0xb08a5a)}}
 let fanOn=false;
@@ -333,7 +507,7 @@ let last=performance.now(),moving=false;clampT();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  // tiers move at motor speed
  moving=false;for(let t=0;t<4;t++){const tgt=BASE[t]+off[t],d=tgt-cur[t];if(Math.abs(d)>.001){moving=true;cur[t]+=Math.sign(d)*Math.min(Math.abs(d),.25*dt*(reduce?10:1))}tierG[0][t].position.y=tierG[1][t].position.y=cur[t]}
- $('#tMove').textContent=moving?'الطوابق تتحرك…':'';
+ $('#tMove').textContent=moving?tr('الطوابق تتحرك…'):'';
  // flows
  if(waterObjs[0].visible!==false)flows.forEach(f=>{f.ph=(f.ph+dt*.04)%1;for(let i=0;i<30;i++){const z=3+((i/30+f.ph)%1)*45;tmpM.setPosition(f.x,.33,z);f.mesh.setMatrixAt(i,tmpM)}f.mesh.instanceMatrix.needsUpdate=true});
  // growth
@@ -347,8 +521,12 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  const w=view.clientWidth,h=view.clientHeight;lbs.forEach(l=>{if(l.hide){l.e.style.display='none';return}v3.copy(l.v).project(cam);
   if(v3.z>1||Math.abs(v3.x)>1.1||Math.abs(v3.y)>1.1){l.e.style.display='none';return}l.e.style.display='';l.e.style.left=((v3.x+1)/2*w)+'px';l.e.style.top=((1-v3.y)/2*h)+'px';l.e.style.right='auto';l.e.style.transform='translate(-50%,-100%)'});
  requestAnimationFrame(loop)}
+refreshDyn=()=>{lbs.forEach(l=>{if(l.grp!='s')l.e.textContent=tr(l.k)});document.querySelectorAll('#tiers .tn').forEach((e,t)=>e.textContent=tr('الطابق')+' '+(t+1));clampT();
+ const sl=$('#sLed');sl.textContent=tr(ledOn?'تعمل':'مطفأة');$('#hSpeed').textContent=tr('السرعة ×')+speed;st.textContent=lastMsg();$('#hot').textContent=tr(hot?'إيقاف محاكاة الحر':'محاكاة حرّ الظهيرة');
+ ['#sFan','#sPad'].forEach(id=>$(id).textContent=tr(fanOn?'تعمل':(id=='#sFan'?'متوقفة':'متوقف')))};
 requestAnimationFrame(loop);
 }
+setLang(lang);
 }
 </script>
 </body>
