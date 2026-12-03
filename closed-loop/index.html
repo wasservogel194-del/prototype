@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>دائرة مغلقة أزولا وبلطي</title>
+<title>Azolla × Tilapia — circuit fermé</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: مشروع بيئي جادّ يُعرض على شريك أو جهة تمويل: واضح، مرقّم، بلا مبالغة
+/* VOICE: مشروع بيئي جادّ يُعرض على شريك أو جهة تمويل — بثلاث لغات
    IDEA: دائرة الماء نفسها: الحوض ← المضخة ← الأزولا ← الحوض، تُرى وهي تعمل
    PICTURE: مشهد ثلاثي الأبعاد للحوض والبيت البلاستيكي والأنابيب مع تدفق الماء ورذاذه
-   COLOUR and TYPE: أزرق الماء، أخضر الأزولا، أحمر البلطي كلمسة حادة؛ IBM Plex Sans Arabic
-   LAYOUT: المشهد ولوحة التحكم، ثم حاسبة الأثر، ثم محاور الأثر الثمانية، ثم جودة الماء والمصادر */
-:root{color-scheme:light dark;--bg:light-dark(#f4f8f7,#0b1416);--ink:light-dark(#122026,#e6eff0);--mut:light-dark(#53666b,#9db2b6);--deep:#0d3b47;--leaf:#3f8a2e;--red:#e04a3a;--amber:#c98a1b;--line:light-dark(#d6e2e2,#213438);--card:light-dark(#fff,#12202a)}
+   COLOUR and TYPE: أزرق الماء، أخضر الأزولا، أحمر البلطي كلمسة حادة؛ IBM Plex Sans Arabic (يغطي اللاتينية)
+   LAYOUT: المشهد ولوحة التحكم، ثم حاسبة الأثر، ثم محاور الأثر، ثم جودة الماء والمصادر */
+:root{color-scheme:light dark;--bg:light-dark(#f4f8f7,#0b1416);--ink:light-dark(#122026,#e6eff0);--mut:light-dark(#53666b,#9db2b6);--deep:#0d3b47;--leaf:#3f8a2e;--red:#e04a3a;--amber:#c98a1b;--line:light-dark(#d6e2e2,#213438);--card:light-dark(#fff,#12202a);--fig:light-dark(#0d3b47,#8fd3df)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
@@ -22,7 +22,11 @@ header.band{background:var(--deep);color:#e6f3f5;padding-bottom:20px}
 h1{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
 h2{font-size:26px;line-height:1.2;margin:0 0 14px}h3{font-size:18px;margin:0 0 6px}
 .sub{color:#b5d3d8;max-width:70ch}
-.nav{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-bottom:12px}.nav a{color:#b5d3d8}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.nav{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}.nav a{color:#b5d3d8}
+.langs{display:flex;gap:4px;background:rgba(255,255,255,.1);padding:4px;border-radius:22px}
+.langs button{min-height:36px;min-width:44px;padding:0 12px;border:0;border-radius:18px;background:transparent;color:#e6f3f5;font:500 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.langs button[aria-pressed=true]{background:#fff;color:var(--deep)}
 .kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px}
 .kpis div{font-size:14px;color:#b5d3d8}.kpis b{display:block;font-size:24px;color:#fff;font-variant-numeric:tabular-nums}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 330px;background:var(--deep)}
@@ -31,7 +35,7 @@ h2{font-size:26px;line-height:1.2;margin:0 0 14px}h3{font-size:18px;margin:0 0 6
 #labels{position:absolute;inset:0;pointer-events:none}
 .lb{position:absolute;white-space:nowrap;font-size:13px;padding:3px 8px;border-radius:6px;background:rgba(13,59,71,.9);color:#fff;transform:translate(-50%,-100%)}
 .lb.a{background:rgba(201,138,27,.95)}.lb.b{background:rgba(31,111,178,.95)}
-.cams{position:absolute;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px}
+.cams{position:absolute;top:10px;inset-inline-end:10px;display:flex;flex-wrap:wrap;gap:6px}
 .cams button{min-height:36px;padding:4px 12px;border-radius:18px;border:0;background:rgba(255,255,255,.93);color:#0d3b47;font:500 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:#0d3b47;font-size:18px}
 aside{background:var(--card);padding:16px;overflow:auto;max-height:min(74vh,740px);border-inline-start:1px solid var(--line)}
@@ -56,124 +60,89 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-
 .out .g b{color:var(--leaf)}.out .w b{color:#1f6fb2}.out .c b{color:#7a6a12}
 .pill{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
 .pill article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
-.pill .fig{font-size:24px;font-weight:700;color:var(--deep);margin:6px 0;font-variant-numeric:tabular-nums}
-:root[data-theme=dark] .pill .fig{color:#8fd3df}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pill .fig{color:#8fd3df}}
+.pill .fig{font-size:24px;font-weight:700;color:var(--fig);margin:6px 0;font-variant-numeric:tabular-nums}
 .pill p{margin:0;font-size:15px}
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
 th{color:var(--mut);font-size:14px}td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .warn{border-inline-start:4px solid var(--amber);background:light-dark(#fff7e3,#2a2311);padding:12px 14px;border-radius:6px}
 ol.src{font-size:14px;color:var(--mut);padding-inline-start:20px}ol.src a{color:var(--ink)}
-.scroll{overflow-x:auto}
 @media(max-width:900px){.stage{grid-template-columns:1fr}#view{height:62vh}aside{max-height:none;border:0}.calc{grid-template-columns:1fr}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
-</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+</style></head>
 <body>
 <header class="band">
-<nav class="nav"><a href="/">البيت الذكي ثلاثي الأبعاد</a><a href="#calc">حاسبة الأثر</a><a href="#impact">الأثر البيئي</a><a href="#quality">جودة الماء</a><a href="#src">المصادر</a></nav>
-<h1>دائرة مغلقة: ماء حوض البلطي الأحمر يسقي الأزولا ثم يعود نظيفاً</h1>
-<div class="sub">ماء الحوض المحمّل بفضلات السمك العضوية يُضخّ عبر الأنابيب إلى البيت البلاستيكي، ويُرشّ فوق أحواض الأزولا في 4 طوابق ثابتة، فتمتص الأزولا المغذيات وتعود المياه منقّاة ومهوّاة إلى الحوض. بلا أسمدة كيميائية، وبلا ضخ مستمر للمياه الجوفية.</div>
+<div class="top">
+<nav class="nav"><a href="/" data-i="nav0"></a><a href="#calc" data-i="nav1"></a><a href="#impact" data-i="nav2"></a><a href="#quality" data-i="nav3"></a><a href="#src" data-i="nav4"></a></nav>
+<div class="langs" role="group" aria-label="Language"><button data-l="ar">العربية</button><button data-l="fr">Français</button><button data-l="en">English</button></div>
+</div>
+<h1 data-i="h1"></h1>
+<div class="sub" data-i="sub"></div>
 <div class="kpis" id="kpis"></div>
 </header>
 
 <div class="stage">
-<div id="view"><div id="load">جارٍ تحميل النموذج ثلاثي الأبعاد…</div><div id="labels"></div>
-<div class="cams"><button data-c="0">الدائرة كاملة</button><button data-c="1">الحوض والمضخة</button><button data-c="2">داخل البيت</button><button data-c="3">الرشّ فوق الأحواض</button></div>
+<div id="view"><div id="load" data-i="load"></div><div id="labels"></div>
+<div class="cams"><button data-c="0" data-i="c0"></button><button data-c="1" data-i="c1"></button><button data-c="2" data-i="c2"></button><button data-c="3" data-i="c3"></button></div>
 </div>
 <aside>
-<section><h3>مسار الماء</h3><div class="legend">
-<div><i style="background:#c98a1b"></i>ماء غني بالمواد العضوية (ذهاب)</div>
-<div><i style="background:#2f8fe0"></i>ماء منقّى ومهوّى (عودة)</div>
-<div><i style="background:#3f8a2e"></i>الأزولا تمتص النيتروجين والفوسفور</div>
+<section><h3 data-i="lgT"></h3><div class="legend">
+<div><i style="background:#c98a1b"></i><span data-i="lg1"></span></div>
+<div><i style="background:#2f8fe0"></i><span data-i="lg2"></span></div>
+<div><i style="background:#3f8a2e"></i><span data-i="lg3"></span></div>
 </div></section>
-<section><h3>طبقات العرض</h3><div class="tg">
-<label><input type="checkbox" id="lCover" checked>الغطاء البلاستيكي</label>
-<label><input type="checkbox" id="lFlow" checked>تدفق الماء</label>
-<label><input type="checkbox" id="lSpray" checked>الرشّ العلوي</label>
-<label><input type="checkbox" id="lNames" checked>أسماء الأجزاء</label>
+<section><h3 data-i="lyT"></h3><div class="tg">
+<label><input type="checkbox" id="lCover" checked><span data-i="ly1"></span></label>
+<label><input type="checkbox" id="lFlow" checked><span data-i="ly2"></span></label>
+<label><input type="checkbox" id="lSpray" checked><span data-i="ly3"></span></label>
+<label><input type="checkbox" id="lNames" checked><span data-i="ly4"></span></label>
 </div></section>
-<section><h3>المضخة</h3>
-<label class="note" for="pump">التدفق: <b id="pumpV">6</b> م³/ساعة</label>
+<section><h3 data-i="pT"></h3>
+<label class="note" for="pump"><span data-i="pL"></span> <b id="pumpV">6</b> m³/h</label>
 <input type="range" id="pump" min="0" max="15" step="1" value="6">
-<div class="note">دورة كاملة لماء الحوض كل <b id="turn">--</b> ساعة (حجم الحوض من الحاسبة).</div></section>
-<section><h3>قراءات الدائرة <span class="note">(محاكاة)</span></h3>
+<div class="note"><span data-i="turn1"></span> <b id="turn">--</b> h <span data-i="turn2"></span></div></section>
+<section><h3><span data-i="rT"></span> <span class="note" data-i="sim"></span></h3>
 <div class="dash">
-<div><small>أمونيا عند الذهاب</small><b id="r1">--</b></div>
-<div><small>أمونيا عند العودة</small><b id="r2">--</b></div>
-<div><small>أكسجين مذاب (عودة)</small><b id="r3">--</b></div>
-<div><small>حرارة الماء</small><b id="r4">--</b></div>
-</div><div class="note" style="margin-top:6px">ملغ/ل. تنخفض الأمونيا كلما زاد زمن بقاء الماء فوق الأزولا، ويرتفع الأكسجين بفضل الرشّ.</div></section>
+<div><small data-i="r1"></small><b id="r1">--</b></div>
+<div><small data-i="r2"></small><b id="r2">--</b></div>
+<div><small data-i="r3"></small><b id="r3">--</b></div>
+<div><small data-i="r4"></small><b id="r4">--</b></div>
+</div><div class="note" style="margin-top:6px" data-i="rN"></div></section>
 </aside>
 </div>
 
 <section class="band" id="calc">
-<h2>حاسبة الأثر السنوي</h2>
+<h2 data-i="calcT"></h2>
 <div class="calc">
 <div class="inputs">
-<label>عدد البيوت البلاستيكية<input type="number" id="nG" value="1" min="1" max="200"></label>
-<label>مساحة الأزولا في البيت (م²)<input type="number" id="area" value="968" min="10"></label>
-<label>المردود (غ/م²/يوم)<input type="number" id="yld" value="200" min="0"></label>
-<label>سعر البيع (دج/كغ)<input type="number" id="price" value="35" min="0"></label>
-<label>حجم حوض البلطي (م³)<input type="number" id="vol" value="300" min="1"></label>
-<label>تجديد الماء اليومي دون الدائرة (%)<input type="number" id="exO" value="10" min="0" step="0.5"></label>
-<label>تعويض يومي مع الدائرة (%)<input type="number" id="exC" value="1" min="0" step="0.5"></label>
-<label>المادة الجافة في الأزولا الطازجة (%)<input type="number" id="dm" value="6" min="1" step="0.5"></label>
-<label>النيتروجين في المادة الجافة (%)<input type="number" id="nPct" value="4" min="0" step="0.5"></label>
+<label><span data-i="i_nG"></span><input type="number" id="nG" value="1" min="1" max="200"></label>
+<label><span data-i="i_area"></span><input type="number" id="area" value="968" min="10"></label>
+<label><span data-i="i_yld"></span><input type="number" id="yld" value="200" min="0"></label>
+<label><span data-i="i_price"></span><input type="number" id="price" value="35" min="0"></label>
+<label><span data-i="i_vol"></span><input type="number" id="vol" value="300" min="1"></label>
+<label><span data-i="i_exO"></span><input type="number" id="exO" value="10" min="0" step="0.5"></label>
+<label><span data-i="i_exC"></span><input type="number" id="exC" value="1" min="0" step="0.5"></label>
+<label><span data-i="i_dm"></span><input type="number" id="dm" value="6" min="1" step="0.5"></label>
+<label><span data-i="i_nPct"></span><input type="number" id="nPct" value="4" min="0" step="0.5"></label>
 </div>
-<div>
-<div class="out" id="out"></div>
-<p class="note">طريقة الحساب: الأزولا الطازجة × المادة الجافة × نسبة النيتروجين = نيتروجين عضوي يحلّ محلّ سماد مصنّع. اليوريا = النيتروجين ÷ 0.46. الكربون المتجنَّب = النيتروجين × 4.41 كغ CO₂ مكافئ (انبعاثات التصنيع فقط، تقدير متحفّظ [2]). البروتين = المادة الجافة × 24% (وسط مجال 19–30% [1]). الماء الموفَّر = حجم الحوض × (التجديد دون الدائرة − التعويض معها) × 365. القيم الافتراضية للتجديد والمادة الجافة تقديرات قابلة للتعديل.</p>
-</div>
+<div><div class="out" id="out"></div><p class="note" data-i="method"></p></div>
 </div>
 </section>
 
-<section class="band" id="impact" style="padding-top:0">
-<h2>محاور الأثر</h2>
-<div class="pill" id="pills"></div>
-</section>
+<section class="band" id="impact" style="padding-top:0"><h2 data-i="impT"></h2><div class="pill" id="pills"></div></section>
 
 <section class="band" id="quality" style="padding-top:0">
-<h2>جودة الماء المشتركة بين السمك والأزولا</h2>
-<p class="warn">النقطة الحرجة هي الحموضة: البلطي يفضّل ماءً متعادلاً إلى قاعدي خفيف، والأزولا تنمو أفضل في ماء حمضي خفيف إلى متعادل. لذلك تُدار الدائرة على مجال مشترك ضيّق حول 6.8–7.2، مع حساس pH عند الذهاب والعودة.</p>
-<table class="stack"><thead><tr><th>المؤشر</th><th>البلطي الأحمر</th><th>الأزولا</th><th>هدف الدائرة</th><th>الإجراء</th></tr></thead><tbody>
-<tr><td>الحرارة</td><td class="n">25–30 م°</td><td class="n">20–30 م°</td><td class="n">24–28 م°</td><td>تظليل وتهوية جانبية طبيعية بفتح جوانب البيت</td></tr>
-<tr><td>pH</td><td class="n">6.5–8.5</td><td class="n">5.5–7</td><td class="n">6.8–7.2</td><td>إنذار عند الخروج عن المجال</td></tr>
-<tr><td>الأكسجين المذاب</td><td class="n">5 ملغ/ل فأكثر</td><td>يستفيد الجذر من الماء المهوّى</td><td class="n">5 ملغ/ل فأكثر</td><td>الرشّ العلوي + شلال العودة إلى الحوض</td></tr>
-<tr><td>الأمونيا الحرّة</td><td class="n">أقل من 0.05 ملغ/ل</td><td>تمتصها مصدراً للنيتروجين</td><td class="n">أقل من 0.05</td><td>زيادة التدفق نحو الأزولا</td></tr>
-<tr><td>النتريت</td><td class="n">أقل من 1 ملغ/ل</td><td>—</td><td class="n">أقل من 0.5</td><td>مرشح حيوي قبل البيت</td></tr>
-<tr><td>المواد الصلبة</td><td>تعكّر الماء</td><td>تغطي الأحواض</td><td>تُزال قبل الضخ</td><td>مرشح ترسيب، والحمأة تذهب للسماد</td></tr>
-</tbody></table>
-<p class="note">قيم إرشادية عامة يُستحسن ضبطها بالتجربة الميدانية على سلالتكم ومياهكم.</p>
+<h2 data-i="qT"></h2>
+<p class="warn" data-i="warn"></p>
+<table class="stack" id="qTab"></table>
+<p class="note" data-i="qN"></p>
 </section>
 
-<section class="band" style="padding-top:0">
-<h2>مكوّنات النموذج الأولي</h2>
-<table class="stack"><thead><tr><th>الجزء</th><th>الوصف</th><th>ملاحظة</th></tr></thead><tbody>
-<tr><td>حوض البلطي الأحمر</td><td>حوض خرساني أو مبطّن بجانب البيت (10 × 8 م في النموذج)</td><td>نقطة البداية والنهاية للدائرة</td></tr>
-<tr><td>مضخة + مرشح ترسيب</td><td>مضخة غاطسة، ثم خزان ترسيب يحجز الفضلات الصلبة</td><td>الحمأة تُخلط بالأزولا لصنع سماد الطماطم</td></tr>
-<tr><td>صاعد التغذية</td><td>أنبوب عمودي في كل نصف يوزّع الماء على الطوابق الأربعة</td><td>صمام لكل طابق لضبط التدفق</td></tr>
-<tr><td>أنابيب الرشّ العلوية</td><td>أنبوبان مثقّبان فوق كل حوض على ارتفاع 40 سم</td><td>القطرات الساقطة تزيد الأكسجين المذاب وتوزّع المغذيات بالتساوي</td></tr>
-<tr><td>أحواض الأزولا</td><td>4 طوابق ثابتة × 9 وحدات × نصفان = 72 حوضاً</td><td>بدون آلة رفع: ارتفاعات ثابتة 45/135/225/315 سم</td></tr>
-<tr><td>فتحات الفائض والتصريف</td><td>فائض في كل حوض يثبّت العمق عند 8 سم</td><td>الماء ينزل بالجاذبية دون مضخة ثانية</td></tr>
-<tr><td>خط العودة + شلال</td><td>أنبوب يعيد الماء المنقّى ويصبّه من ارتفاع في الحوض</td><td>تهوية إضافية للسمك</td></tr>
-<tr><td>التهوية</td><td>جوانب قابلة للفتح وشبكة تظليل</td><td>بدون جدار تبريد</td></tr>
-<tr><td>الحساسات</td><td>pH، أكسجين، حرارة، مستوى، أمونيا (ذهاب وعودة)</td><td>إنذار على الهاتف</td></tr>
-</tbody></table>
-</section>
+<section class="band" style="padding-top:0"><h2 data-i="cT"></h2><table class="stack" id="cTab"></table></section>
 
 <section class="band" id="src" style="padding-top:0">
-<h2>المصادر</h2>
-<ol class="src">
-<li><a href="https://fao.org/4/i1141e/i1141e02.pdf">FAO — Azolla: بروتين خام 19–30%، تضاعف الكتلة في 3–10 أيام، تثبيت حتى 2–3 كغ نيتروجين/هكتار/يوم</a></li>
-<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5617264/table/st01">PNAS (GREET) — تصنيع السماد النيتروجيني 4.41 كغ CO₂ مكافئ/كغ N، وانبعاثات الحقل 9.38</a></li>
-<li><a href="https://agris.fao.org/search/zh/records/6471cc8477fd37171a6fa2f8">FAO AGRIS — نسبة النيتروجين في الأزولا 4% من الوزن الجاف</a></li>
-<li><a href="https://downloads.unido.org/ot/47/94/4794447/10001-15000_13972.pdf">UNIDO — الأزولا تستمد نحو 90% من نيتروجينها بالتثبيت الحيوي</a></li>
-<li><a href="https://etd.repository.ugm.ac.id/penelitian/detail/282701">UGM — الأزولا تخفّض النيتروجين غير العضوي والفوسفات في مياه البلطي الأحمر ضمن نظام مُعاد التدوير</a></li>
-<li><a href="https://extension.rwfm.tamu.edu/wp-content/uploads/sites/8/2013/10/Water-Usage-in-Recirculating-AquacultureAquaponic-Systems.pdf">Texas A&amp;M — الأنظمة المعاد تدويرها تستهلك ماءً أقل بـ90–99%، والتعويض اليومي أقل من 1%</a></li>
-<li><a href="https://www.fao.org/newsroom/story/Every-drop-counts">FAO — المزارع المتكاملة سمك–نبات قد تخفّض استهلاك الماء بنسبة 90%</a></li>
-<li><a href="https://www.britannica.com/technology/aquaponics">Britannica — الأنظمة المتكاملة تعيد استعمال 95–99% من مائها</a></li>
-</ol>
-<p class="note">النموذج تصوّر أولي؛ القراءات والحركة في المشهد محاكاة، ونتائج الحاسبة تقديرات تتغيّر مع المدخلات.</p>
+<h2 data-i="sT"></h2>
+<ol class="src" id="srcs"></ol>
+<p class="note" data-i="end"></p>
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -182,39 +151,149 @@ ol.src{font-size:14px;color:var(--mut);padding-inline-start:20px}ol.src a{color:
 {
 const $=s=>document.querySelector(s);
 const fmt=(n,d=0)=>Number(n).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
-// ---------- calculator ----------
-const ids=['nG','area','yld','price','vol','exO','exC','dm','nPct'];
-const st={};
-function calc(){ids.forEach(i=>{st[i]=Math.max(0,parseFloat($('#'+i).value)||0)});
- const fresh=st.nG*st.area*st.yld/1000*365, dry=fresh*st.dm/100, N=dry*st.nPct/100, urea=N/.46, co2=N*4.41, prot=dry*.24,
-  water=st.vol*Math.max(0,st.exO-st.exC)/100*365, rev=fresh*st.price;
- const O=[['g','أزولا طازجة',fmt(fresh/1000,1)+' طن/سنة','≈ '+fmt(fresh/365)+' كغ يومياً'],
-  ['w','مياه جوفية موفَّرة',fmt(water)+' م³/سنة','مقارنة بتجديد '+st.exO+'% يومياً'],
-  ['g','نيتروجين عضوي',fmt(N)+' كغ/سنة','يعادل '+fmt(urea)+' كغ يوريا'],
-  ['c','كربون متجنَّب',fmt(co2/1000,2)+' طن CO₂','من تصنيع السماد فقط'],
-  ['g','بروتين نباتي',fmt(prot/1000,2)+' طن/سنة','علف للسمك والدواجن'],
-  ['','الإيراد',fmt(rev)+' دج/سنة','≈ '+fmt(rev/12)+' دج شهرياً']];
- $('#out').innerHTML=O.map(o=>`<div class="${o[0]}"><small>${o[1]}</small><b>${o[2]}</b><small>${o[3]}</small></div>`).join('');
- $('#kpis').innerHTML=[[fmt(fresh/1000,1)+' طن','أزولا سنوياً'],[fmt(water)+' م³','ماء جوفي موفَّر سنوياً'],[fmt(co2/1000,2)+' طن','CO₂ متجنَّب'],['0 كغ','أسمدة كيميائية']].map(k=>`<div><b>${k[0]}</b>${k[1]}</div>`).join('');
+const SRC_URL=['https://fao.org/4/i1141e/i1141e02.pdf','https://pmc.ncbi.nlm.nih.gov/articles/PMC5617264/table/st01','https://agris.fao.org/search/zh/records/6471cc8477fd37171a6fa2f8','https://downloads.unido.org/ot/47/94/4794447/10001-15000_13972.pdf','https://etd.repository.ugm.ac.id/penelitian/detail/282701','https://extension.rwfm.tamu.edu/wp-content/uploads/sites/8/2013/10/Water-Usage-in-Recirculating-AquacultureAquaponic-Systems.pdf','https://www.fao.org/newsroom/story/Every-drop-counts','https://www.britannica.com/technology/aquaponics'];
+const I={
+ar:{dir:'rtl',title:'دائرة مغلقة أزولا وبلطي',u:{t:'طن',kg:'كغ',m3:'م³',da:'دج'},
+nav0:'البيت الذكي ثلاثي الأبعاد',nav1:'حاسبة الأثر',nav2:'الأثر البيئي',nav3:'جودة الماء',nav4:'المصادر',
+h1:'دائرة مغلقة: ماء حوض البلطي الأحمر يسقي الأزولا ثم يعود نظيفاً',
+sub:'ماء الحوض المحمّل بفضلات السمك العضوية يُضخّ عبر الأنابيب إلى البيت البلاستيكي، ويُرشّ فوق أحواض الأزولا في 4 طوابق ثابتة، فتمتص الأزولا المغذيات وتعود المياه منقّاة ومهوّاة إلى الحوض. بلا أسمدة كيميائية، وبلا ضخ مستمر للمياه الجوفية.',
+load:'جارٍ تحميل النموذج ثلاثي الأبعاد…',err:'تعذّر تحميل مكتبة الرسم ثلاثي الأبعاد.',
+c0:'الدائرة كاملة',c1:'الحوض والمضخة',c2:'داخل البيت',c3:'الرشّ فوق الأحواض',
+lgT:'مسار الماء',lg1:'ماء غني بالمواد العضوية (ذهاب)',lg2:'ماء منقّى ومهوّى (عودة)',lg3:'الأزولا تمتص النيتروجين والفوسفور',
+lyT:'طبقات العرض',ly1:'الغطاء البلاستيكي',ly2:'تدفق الماء',ly3:'الرشّ العلوي',ly4:'أسماء الأجزاء',
+pT:'المضخة',pL:'التدفق:',turn1:'دورة كاملة لماء الحوض كل',turn2:'(حجم الحوض من الحاسبة).',
+rT:'قراءات الدائرة',sim:'(محاكاة)',r1:'أمونيا عند الذهاب',r2:'أمونيا عند العودة',r3:'أكسجين مذاب (عودة)',r4:'حرارة الماء',
+rN:'ملغ/ل. تنخفض الأمونيا كلما زاد زمن بقاء الماء فوق الأزولا، ويرتفع الأكسجين بفضل الرشّ.',
+calcT:'حاسبة الأثر السنوي',i_nG:'عدد البيوت البلاستيكية',i_area:'مساحة الأزولا في البيت (م²)',i_yld:'المردود (غ/م²/يوم)',i_price:'سعر البيع (دج/كغ)',i_vol:'حجم حوض البلطي (م³)',i_exO:'تجديد الماء اليومي دون الدائرة (%)',i_exC:'تعويض يومي مع الدائرة (%)',i_dm:'المادة الجافة في الأزولا الطازجة (%)',i_nPct:'النيتروجين في المادة الجافة (%)',
+method:'طريقة الحساب: الأزولا الطازجة × المادة الجافة × نسبة النيتروجين = نيتروجين عضوي يحلّ محلّ سماد مصنّع. اليوريا = النيتروجين ÷ 0.46. الكربون المتجنَّب = النيتروجين × 4.41 كغ CO₂ مكافئ (انبعاثات التصنيع فقط، تقدير متحفّظ [2]). البروتين = المادة الجافة × 24% (وسط مجال 19–30% [1]). الماء الموفَّر = حجم الحوض × (التجديد دون الدائرة − التعويض معها) × 365. القيم الافتراضية للتجديد والمادة الجافة تقديرات قابلة للتعديل.',
+o:['أزولا طازجة','/سنة','يومياً','مياه جوفية موفَّرة','مقارنة بتجديد يومي','نيتروجين عضوي','يعادل','يوريا','كربون متجنَّب','من تصنيع السماد فقط','بروتين نباتي','علف للسمك والدواجن','الإيراد','شهرياً'],
+k:['أزولا سنوياً','ماء جوفي موفَّر سنوياً','CO₂ متجنَّب','أسمدة كيميائية'],
+impT:'محاور الأثر',
+p:[['حماية المياه الجوفية','الماء نفسه يدور بين الحوض والبيت، ولا يُضاف إلا ما يتبخّر. الأنظمة المعاد تدويرها تعوّض أقل من 1% يومياً وتستهلك ماءً أقل بـ90–99% من أنظمة تربية السمك الأخرى [6].'],
+['بدون مواد كيميائية','فضلات السمك هي مصدر التغذية، والأزولا تثبّت نيتروجين الهواء بالتعايش مع طحلب أنابينا وتستمد منه نحو 90% من نيتروجينها [4]. لا مبيدات ولا أسمدة في الدائرة.'],
+['تنقية ماء السمك','دراسة على مياه البلطي الأحمر في نظام مُعاد التدوير بيّنت أن الأزولا تخفّض النيتروجين غير العضوي والفوسفات والمادة العضوية [5]، فيعود الماء صالحاً للسمك.'],
+['البصمة الكربونية','كل كيلوغرام نيتروجين مصنّع يكلّف 4.41 كغ CO₂ مكافئ عند التصنيع، و9.38 أخرى في الحقل [2]. احتسبنا التصنيع فقط ليبقى التقدير متحفّظاً.'],
+['الاقتصاد الدائري','فضلات السمك تغذّي الأزولا؛ الأزولا تصبح سماداً للطماطم وعلفاً للبلطي ومنتوجاً للبيع؛ حمأة المرشح تُضاف للسماد؛ والماء يعود للحوض. لا شيء يُرمى.'],
+['الأمن المائي','تشير الفاو إلى أن المزارع المتكاملة سمك–نبات قد تخفّض استهلاك الماء بنسبة 90% مقارنة بالزراعة التقليدية [7]، وهذا مهمّ في منطقة شحيحة المياه.'],
+['الأمن الغذائي','بروتين الأزولا الخام 19–30% من الوزن الجاف [1]، فهي علف محلي يقلّل استيراد الأعلاف، إلى جانب سمك البلطي والطماطم من نفس الماء.'],
+['صحة الإنسان','غذاء دون بقايا أسمدة أو مبيدات، وماء لا يُصرَّف محمّلاً بالنترات نحو الآبار والتربة، فيحمي مياه الشرب في المنطقة.']],
+pf:['0 سماد مصنّع','N و P ← أزولا','فضلات ← موارد','حتى 90% أقل','بلا بقايا كيميائية','بروتين'],
+qT:'جودة الماء المشتركة بين السمك والأزولا',
+warn:'النقطة الحرجة هي الحموضة: البلطي يفضّل ماءً متعادلاً إلى قاعدي خفيف، والأزولا تنمو أفضل في ماء حمضي خفيف إلى متعادل. لذلك تُدار الدائرة على مجال مشترك ضيّق حول 6.8–7.2، مع حساس pH عند الذهاب والعودة.',
+qH:['المؤشر','البلطي الأحمر','الأزولا','هدف الدائرة','الإجراء'],
+q:[['الحرارة','25–30 م°','20–30 م°','24–28 م°','تظليل وتهوية جانبية طبيعية بفتح جوانب البيت'],['pH','6.5–8.5','5.5–7','6.8–7.2','إنذار عند الخروج عن المجال'],['الأكسجين المذاب','5 ملغ/ل فأكثر','يستفيد الجذر من الماء المهوّى','5 ملغ/ل فأكثر','الرشّ العلوي + شلال العودة إلى الحوض'],['الأمونيا الحرّة','أقل من 0.05 ملغ/ل','تمتصها مصدراً للنيتروجين','أقل من 0.05','زيادة التدفق نحو الأزولا'],['النتريت','أقل من 1 ملغ/ل','—','أقل من 0.5','مرشح حيوي قبل البيت'],['المواد الصلبة','تعكّر الماء','تغطي الأحواض','تُزال قبل الضخ','مرشح ترسيب، والحمأة تذهب للسماد']],
+qN:'قيم إرشادية عامة يُستحسن ضبطها بالتجربة الميدانية على سلالتكم ومياهكم.',
+cT:'مكوّنات النموذج الأولي',cH:['الجزء','الوصف','ملاحظة'],
+c:[['حوض البلطي الأحمر','حوض خرساني أو مبطّن بجانب البيت (10 × 8 م في النموذج)','نقطة البداية والنهاية للدائرة'],['مضخة + مرشح ترسيب','مضخة غاطسة، ثم خزان ترسيب يحجز الفضلات الصلبة','الحمأة تُخلط بالأزولا لصنع سماد الطماطم'],['صاعد التغذية','أنبوب عمودي في كل نصف يوزّع الماء على الطوابق الأربعة','صمام لكل طابق لضبط التدفق'],['أنابيب الرشّ العلوية','أنبوبان مثقّبان فوق كل حوض على ارتفاع 40 سم','القطرات الساقطة تزيد الأكسجين المذاب وتوزّع المغذيات بالتساوي'],['أحواض الأزولا','4 طوابق ثابتة × 9 وحدات × نصفان = 72 حوضاً','بدون آلة رفع: ارتفاعات ثابتة 45/135/225/315 سم'],['فتحات الفائض والتصريف','فائض في كل حوض يثبّت العمق عند 8 سم','الماء ينزل بالجاذبية دون مضخة ثانية'],['خط العودة + شلال','أنبوب يعيد الماء المنقّى ويصبّه من ارتفاع في الحوض','تهوية إضافية للسمك'],['التهوية','جوانب قابلة للفتح وشبكة تظليل','بدون جدار تبريد'],['الحساسات','pH، أكسجين، حرارة، مستوى، أمونيا (ذهاب وعودة)','إنذار على الهاتف']],
+sT:'المصادر',
+s:['FAO — الأزولا: بروتين خام 19–30%، تضاعف الكتلة في 3–10 أيام، تثبيت حتى 2–3 كغ نيتروجين/هكتار/يوم','PNAS (GREET) — تصنيع السماد النيتروجيني 4.41 كغ CO₂ مكافئ/كغ N، وانبعاثات الحقل 9.38','FAO AGRIS — نسبة النيتروجين في الأزولا 4% من الوزن الجاف','UNIDO — الأزولا تستمد نحو 90% من نيتروجينها بالتثبيت الحيوي','UGM — الأزولا تخفّض النيتروجين غير العضوي والفوسفات في مياه البلطي الأحمر ضمن نظام مُعاد التدوير','Texas A&M — الأنظمة المعاد تدويرها تستهلك ماءً أقل بـ90–99%، والتعويض اليومي أقل من 1%','FAO — المزارع المتكاملة سمك–نبات قد تخفّض استهلاك الماء بنسبة 90%','Britannica — الأنظمة المتكاملة تعيد استعمال 95–99% من مائها'],
+end:'النموذج تصوّر أولي؛ القراءات والحركة في المشهد محاكاة، ونتائج الحاسبة تقديرات تتغيّر مع المدخلات.',
+L:['حوض البلطي الأحمر','مضخة','مرشح ترسيب','ماء غني بالمغذيات','ماء منقّى يعود','شلال تهوية','صاعد التغذية','رشّ علوي فوق كل حوض','أحواض الأزولا — 4 طوابق ثابتة','فتحات تهوية جانبية']},
+
+fr:{dir:'ltr',title:'Circuit fermé azolla–tilapia',u:{t:'t',kg:'kg',m3:'m³',da:'DA'},
+nav0:'Serre intelligente 3D',nav1:"Calculateur d'impact",nav2:'Impact environnemental',nav3:"Qualité de l'eau",nav4:'Sources',
+h1:"Circuit fermé : l'eau du bassin de tilapia rouge nourrit l'azolla puis revient propre",
+sub:"L'eau du bassin, chargée des déjections organiques des poissons, est pompée par des tuyaux jusqu'à la serre, puis pulvérisée au-dessus des bacs d'azolla sur 4 étages fixes. L'azolla absorbe les nutriments et l'eau retourne au bassin épurée et oxygénée. Sans engrais chimiques, sans pompage continu de la nappe phréatique.",
+load:'Chargement du modèle 3D…',err:'Impossible de charger la bibliothèque 3D.',
+c0:'Circuit complet',c1:'Bassin et pompe',c2:'Intérieur de la serre',c3:'Pulvérisation sur les bacs',
+lgT:"Parcours de l'eau",lg1:'Eau riche en matière organique (aller)',lg2:'Eau épurée et oxygénée (retour)',lg3:"L'azolla absorbe l'azote et le phosphore",
+lyT:'Calques',ly1:'Film plastique',ly2:"Flux d'eau",ly3:'Pulvérisation',ly4:'Noms des éléments',
+pT:'Pompe',pL:'Débit :',turn1:"Renouvellement complet du bassin toutes les",turn2:'(volume du bassin pris dans le calculateur).',
+rT:'Mesures du circuit',sim:'(simulation)',r1:'Ammoniac à l’aller',r2:'Ammoniac au retour',r3:'Oxygène dissous (retour)',r4:"Température de l'eau",
+rN:"mg/L. L'ammoniac baisse quand l'eau reste plus longtemps sur l'azolla ; l'oxygène monte grâce à la pulvérisation.",
+calcT:"Calculateur d'impact annuel",i_nG:'Nombre de serres',i_area:"Surface d'azolla par serre (m²)",i_yld:'Rendement (g/m²/jour)',i_price:'Prix de vente (DA/kg)',i_vol:'Volume du bassin de tilapia (m³)',i_exO:"Renouvellement d'eau quotidien sans circuit (%)",i_exC:'Appoint quotidien avec circuit (%)',i_dm:"Matière sèche de l'azolla fraîche (%)",i_nPct:'Azote dans la matière sèche (%)',
+method:"Méthode : azolla fraîche × matière sèche × taux d'azote = azote organique qui remplace un engrais de synthèse. Urée = azote ÷ 0,46. Carbone évité = azote × 4,41 kg CO₂e (fabrication seulement, estimation prudente [2]). Protéines = matière sèche × 24 % (milieu de la fourchette 19–30 % [1]). Eau économisée = volume du bassin × (renouvellement sans circuit − appoint avec circuit) × 365. Les valeurs par défaut du renouvellement et de la matière sèche sont des estimations modifiables.",
+o:['Azolla fraîche','/an','par jour','Eau souterraine économisée','par rapport à un renouvellement quotidien de','Azote organique','soit','d’urée','Carbone évité','fabrication d’engrais seulement','Protéines végétales','aliment pour poissons et volailles','Revenu','par mois'],
+k:["d'azolla par an",'d’eau souterraine économisée par an','de CO₂ évitées','d’engrais chimiques'],
+impT:"Axes d'impact",
+p:[['Protection de la nappe phréatique',"La même eau circule entre le bassin et la serre ; on ne rajoute que ce qui s'évapore. Les systèmes en recirculation compensent moins de 1 % par jour et consomment 90 à 99 % d'eau en moins que les autres élevages piscicoles [6]."],
+['Zéro produit chimique',"Les déjections des poissons nourrissent l'azolla, qui fixe l'azote de l'air grâce à sa symbiose avec la cyanobactérie Anabaena et en tire environ 90 % de son azote [4]. Ni pesticides ni engrais dans le circuit."],
+["Épuration de l'eau des poissons","Une étude sur l'eau de tilapia rouge en système recirculé montre que l'azolla réduit l'azote inorganique, les phosphates et la matière organique [5] : l'eau revient propre pour les poissons."],
+['Empreinte carbone',"Chaque kilo d'azote de synthèse coûte 4,41 kg CO₂e à la fabrication et 9,38 de plus au champ [2]. Nous ne comptons que la fabrication pour rester prudents."],
+['Économie circulaire',"Les déjections nourrissent l'azolla ; l'azolla devient engrais pour les tomates, aliment pour le tilapia et produit à vendre ; les boues du filtre vont au compost ; l'eau retourne au bassin. Rien n'est jeté."],
+['Sécurité hydrique',"Selon la FAO, les fermes intégrées poisson–plantes peuvent réduire la consommation d'eau de 90 % par rapport à l'agriculture traditionnelle [7], un enjeu clé en région aride."],
+['Sécurité alimentaire',"L'azolla contient 19 à 30 % de protéines brutes en matière sèche [1] : un aliment local qui réduit les importations, en plus du tilapia et des tomates produits avec la même eau."],
+['Santé humaine',"Des aliments sans résidus d'engrais ni de pesticides, et une eau qui n'est pas rejetée chargée de nitrates vers les puits et le sol, ce qui protège l'eau potable locale."]],
+pf:['0 engrais de synthèse','N et P → azolla','déchets → ressources',"jusqu'à 90 % de moins",'sans résidus chimiques','de protéines'],
+qT:"Qualité d'eau commune aux poissons et à l'azolla",
+warn:"Le point critique est le pH : le tilapia préfère une eau neutre à légèrement basique, l'azolla une eau légèrement acide à neutre. Le circuit est donc piloté dans une plage commune étroite, autour de 6,8–7,2, avec une sonde pH à l'aller et au retour.",
+qH:['Paramètre','Tilapia rouge','Azolla','Cible du circuit','Action'],
+q:[['Température','25–30 °C','20–30 °C','24–28 °C','Ombrage et aération latérale naturelle en ouvrant les côtés'],['pH','6,5–8,5','5,5–7','6,8–7,2','Alerte hors plage'],['Oxygène dissous','≥ 5 mg/L',"Les racines profitent d'une eau aérée",'≥ 5 mg/L','Pulvérisation + cascade de retour'],['Ammoniac libre','< 0,05 mg/L',"Absorbé comme source d'azote",'< 0,05','Augmenter le débit vers l’azolla'],['Nitrite','< 1 mg/L','—','< 0,5','Biofiltre avant la serre'],['Matières solides',"Troublent l'eau",'Recouvrent les bacs','Retirées avant pompage','Décanteur ; les boues vont au compost']],
+qN:'Valeurs indicatives générales, à ajuster par essais sur le terrain selon vos souches et votre eau.',
+cT:'Composants du prototype',cH:['Élément','Description','Remarque'],
+c:[['Bassin de tilapia rouge','Bassin béton ou bâché à côté de la serre (10 × 8 m dans le modèle)','Début et fin du circuit'],['Pompe + décanteur','Pompe immergée puis cuve de décantation qui retient les solides','Les boues sont mélangées à l’azolla pour l’engrais des tomates'],["Colonne d'alimentation",'Tuyau vertical dans chaque moitié qui distribue l’eau aux 4 étages','Une vanne par étage pour régler le débit'],['Rampes de pulvérisation','Deux tuyaux perforés au-dessus de chaque bac, à 40 cm','Les gouttes augmentent l’oxygène dissous et répartissent les nutriments'],["Bacs d'azolla",'4 étages fixes × 9 modules × 2 moitiés = 72 bacs','Sans système de levage : hauteurs fixes 45/135/225/315 cm'],['Trop-pleins et drainage','Un trop-plein par bac fixe la profondeur à 8 cm',"L'eau redescend par gravité, sans seconde pompe"],['Ligne de retour + cascade','Tuyau qui ramène l’eau épurée et la fait tomber dans le bassin','Aération supplémentaire pour les poissons'],['Ventilation','Côtés ouvrants et filet d’ombrage','Sans mur de refroidissement'],['Capteurs','pH, oxygène, température, niveau, ammoniac (aller et retour)','Alertes sur le téléphone']],
+sT:'Sources',
+s:["FAO — Azolla : 19–30 % de protéines brutes, biomasse doublée en 3–10 jours, fixation jusqu'à 2–3 kg N/ha/jour",'PNAS (GREET) — fabrication de l’engrais azoté 4,41 kg CO₂e/kg N, émissions au champ 9,38','FAO AGRIS — teneur en azote de l’azolla : 4 % de la matière sèche','ONUDI — l’azolla tire environ 90 % de son azote de la fixation biologique',"UGM — l'azolla réduit l'azote inorganique et les phosphates de l'eau de tilapia rouge en recirculation","Texas A&M — les systèmes recirculés utilisent 90–99 % d'eau en moins ; appoint quotidien inférieur à 1 %","FAO — les fermes intégrées poisson–plantes peuvent réduire la consommation d'eau de 90 %",'Britannica — les systèmes intégrés réutilisent 95–99 % de leur eau'],
+end:'Ce modèle est un concept préliminaire ; les mesures et mouvements de la scène sont simulés et les résultats du calculateur sont des estimations qui dépendent des entrées.',
+L:['Bassin de tilapia rouge','Pompe','Décanteur','Eau riche en nutriments','Eau épurée (retour)',"Cascade d'aération","Colonne d'alimentation",'Pulvérisation au-dessus de chaque bac',"Bacs d'azolla — 4 étages fixes",'Ouvertures latérales']},
+
+en:{dir:'ltr',title:'Azolla–tilapia closed loop',u:{t:'t',kg:'kg',m3:'m³',da:'DZD'},
+nav0:'3D smart greenhouse',nav1:'Impact calculator',nav2:'Environmental impact',nav3:'Water quality',nav4:'Sources',
+h1:'Closed loop: red tilapia pond water feeds the azolla, then flows back clean',
+sub:'Pond water loaded with organic fish waste is pumped through pipes to the greenhouse and sprayed over azolla trays on 4 fixed tiers. The azolla takes up the nutrients and the water returns to the pond cleaned and oxygenated. No chemical fertilisers, no continuous groundwater pumping.',
+load:'Loading the 3D model…',err:'Could not load the 3D library.',
+c0:'Whole loop',c1:'Pond and pump',c2:'Inside the greenhouse',c3:'Spray over the trays',
+lgT:'Water path',lg1:'Nutrient-rich water (outbound)',lg2:'Cleaned, oxygenated water (return)',lg3:'Azolla takes up nitrogen and phosphorus',
+lyT:'Layers',ly1:'Plastic cover',ly2:'Water flow',ly3:'Overhead spray',ly4:'Part names',
+pT:'Pump',pL:'Flow:',turn1:'Full pond turnover every',turn2:'(pond volume from the calculator).',
+rT:'Loop readings',sim:'(simulated)',r1:'Ammonia outbound',r2:'Ammonia on return',r3:'Dissolved oxygen (return)',r4:'Water temperature',
+rN:'mg/L. Ammonia drops the longer water stays over the azolla; oxygen rises thanks to the spray.',
+calcT:'Annual impact calculator',i_nG:'Number of greenhouses',i_area:'Azolla area per greenhouse (m²)',i_yld:'Yield (g/m²/day)',i_price:'Sale price (DZD/kg)',i_vol:'Tilapia pond volume (m³)',i_exO:'Daily water exchange without loop (%)',i_exC:'Daily top-up with loop (%)',i_dm:'Dry matter in fresh azolla (%)',i_nPct:'Nitrogen in dry matter (%)',
+method:'Method: fresh azolla × dry matter × nitrogen content = organic nitrogen replacing synthetic fertiliser. Urea = nitrogen ÷ 0.46. Carbon avoided = nitrogen × 4.41 kg CO₂e (manufacturing only, a conservative estimate [2]). Protein = dry matter × 24% (middle of the 19–30% range [1]). Water saved = pond volume × (exchange without loop − top-up with loop) × 365. Default exchange and dry-matter values are editable estimates.',
+o:['Fresh azolla','/yr','per day','Groundwater saved','vs a daily exchange of','Organic nitrogen','equal to','of urea','Carbon avoided','fertiliser manufacturing only','Plant protein','feed for fish and poultry','Revenue','per month'],
+k:['of azolla per year','of groundwater saved per year','of CO₂ avoided','of chemical fertiliser'],
+impT:'Impact areas',
+p:[['Protecting groundwater','The same water circulates between pond and greenhouse; only evaporation is topped up. Recirculating systems replace under 1% a day and use 90–99% less water than other fish-farming systems [6].'],
+['No chemicals','Fish waste is the nutrient source, and azolla fixes nitrogen from the air through its symbiosis with the cyanobacterium Anabaena, which supplies about 90% of its nitrogen [4]. No pesticides or fertilisers in the loop.'],
+['Cleaning the fish water','A study on red tilapia water in a recirculating system found azolla lowers inorganic nitrogen, phosphate and organic matter [5], so the water returns fit for the fish.'],
+['Carbon footprint','Each kilogram of synthetic nitrogen costs 4.41 kg CO₂e to manufacture and another 9.38 in the field [2]. We count manufacturing only, to stay conservative.'],
+['Circular economy','Fish waste feeds the azolla; azolla becomes fertiliser for tomatoes, feed for the tilapia and a product to sell; filter sludge goes to compost; water returns to the pond. Nothing is wasted.'],
+['Water security','FAO notes integrated fish–plant farms can cut water use by 90% compared with traditional agriculture [7], which matters in a water-scarce region.'],
+['Food security','Azolla holds 19–30% crude protein on a dry basis [1]: a local feed that reduces imports, alongside the tilapia and tomatoes grown from the same water.'],
+['Human health','Food without fertiliser or pesticide residues, and no nitrate-laden water discharged towards wells and soil, protecting local drinking water.']],
+pf:['0 synthetic fertiliser','N and P → azolla','waste → resources','up to 90% less','no chemical residues','of protein'],
+qT:'Shared water quality for fish and azolla',
+warn:'The critical point is pH: tilapia prefer neutral to slightly alkaline water, azolla slightly acidic to neutral. The loop is therefore run in a narrow shared band around 6.8–7.2, with pH probes on the outbound and return lines.',
+qH:['Parameter','Red tilapia','Azolla','Loop target','Action'],
+q:[['Temperature','25–30 °C','20–30 °C','24–28 °C','Shading and natural side ventilation'],['pH','6.5–8.5','5.5–7','6.8–7.2','Alert when out of range'],['Dissolved oxygen','≥ 5 mg/L','Roots benefit from aerated water','≥ 5 mg/L','Overhead spray + return cascade'],['Free ammonia','< 0.05 mg/L','Taken up as a nitrogen source','< 0.05','Increase flow to the azolla'],['Nitrite','< 1 mg/L','—','< 0.5','Biofilter before the greenhouse'],['Solids','Cloud the water','Cover the trays','Removed before pumping','Settling tank; sludge goes to compost']],
+qN:'General guideline values, to be tuned through field trials with your strains and water.',
+cT:'Prototype components',cH:['Part','Description','Note'],
+c:[['Red tilapia pond','Concrete or lined pond next to the greenhouse (10 × 8 m in the model)','Start and end of the loop'],['Pump + settling tank','Submersible pump, then a settling tank that traps solids','Sludge is mixed with azolla to make tomato fertiliser'],['Feed riser','Vertical pipe in each half that supplies the 4 tiers','One valve per tier to set the flow'],['Overhead spray pipes','Two perforated pipes above each tray, 40 cm up','Falling drops raise dissolved oxygen and spread nutrients evenly'],['Azolla trays','4 fixed tiers × 9 modules × 2 halves = 72 trays','No lifting system: fixed heights 45/135/225/315 cm'],['Overflows and drains','One overflow per tray holds depth at 8 cm','Water returns by gravity, no second pump'],['Return line + cascade','Pipe that brings clean water back and drops it into the pond','Extra aeration for the fish'],['Ventilation','Roll-up sides and shade net','No cooling wall'],['Sensors','pH, oxygen, temperature, level, ammonia (outbound and return)','Phone alerts']],
+sT:'Sources',
+s:['FAO — Azolla: 19–30% crude protein, biomass doubles in 3–10 days, fixes up to 2–3 kg N/ha/day','PNAS (GREET) — nitrogen fertiliser manufacture 4.41 kg CO₂e/kg N; field emissions 9.38','FAO AGRIS — azolla nitrogen content 4% of dry weight','UNIDO — azolla derives about 90% of its nitrogen from biological fixation','UGM — azolla reduces inorganic nitrogen and phosphate in recirculated red tilapia water','Texas A&M — recirculating systems use 90–99% less water; daily top-up under 1%','FAO — integrated fish–plant farms can cut water use by 90%','Britannica — integrated systems reuse 95–99% of their water'],
+end:'This is a preliminary concept; scene readings and motion are simulated, and calculator results are estimates that depend on the inputs.',
+L:['Red tilapia pond','Pump','Settling tank','Nutrient-rich water','Cleaned water returning','Aeration cascade','Feed riser','Overhead spray on every tray','Azolla trays — 4 fixed tiers','Roll-up side vents']}};
+let lang='ar';try{const q=localStorage.getItem('lang');if(I[q])lang=q}catch(e){}
+const T=()=>I[lang];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ids=['nG','area','yld','price','vol','exO','exC','dm','nPct'];const st={};
+function calc(){ids.forEach(i=>{st[i]=Math.max(0,parseFloat($('#'+i).value)||0)});const t=T(),u=t.u,o=t.o;
+ const fresh=st.nG*st.area*st.yld/1000*365,dry=fresh*st.dm/100,N=dry*st.nPct/100,urea=N/.46,co2=N*4.41,prot=dry*.24,water=st.vol*Math.max(0,st.exO-st.exC)/100*365,rev=fresh*st.price;
+ const O=[['g',o[0],fmt(fresh/1000,1)+' '+u.t+o[1],'≈ '+fmt(fresh/365)+' '+u.kg+' '+o[2]],['w',o[3],fmt(water)+' '+u.m3+o[1],o[4]+' '+st.exO+'%'],
+  ['g',o[5],fmt(N)+' '+u.kg+o[1],o[6]+' '+fmt(urea)+' '+u.kg+' '+o[7]],['c',o[8],fmt(co2/1000,2)+' '+u.t+' CO₂',o[9]],
+  ['g',o[10],fmt(prot/1000,2)+' '+u.t+o[1],o[11]],['',o[12],fmt(rev)+' '+u.da+o[1],'≈ '+fmt(rev/12)+' '+u.da+' '+o[13]]];
+ $('#out').innerHTML=O.map(x=>`<div class="${x[0]}"><small>${esc(x[1])}</small><b>${esc(x[2])}</b><small>${esc(x[3])}</small></div>`).join('');
+ const k=t.k;$('#kpis').innerHTML=[[fmt(fresh/1000,1)+' '+u.t,k[0]],[fmt(water)+' '+u.m3,k[1]],[fmt(co2/1000,2)+' '+u.t,k[2]],['0 '+u.kg,k[3]]].map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('');
  const p=+$('#pump').value;$('#turn').textContent=p?fmt(st.vol/p,1):'—';
- pills(water,N,co2,prot)}
-function pills(water,N,co2,prot){const P=[
- ['حماية المياه الجوفية',fmt(water)+' م³/سنة','الماء نفسه يدور بين الحوض والبيت، ولا يُضاف إلا ما يتبخّر. الأنظمة المعاد تدويرها تعوّض أقل من 1% يومياً وتستهلك ماءً أقل بـ90–99% من أنظمة تربية السمك الأخرى [6].'],
- ['بدون مواد كيميائية','0 سماد مصنّع','فضلات السمك هي مصدر التغذية، والأزولا تثبّت نيتروجين الهواء بالتعايش مع طحلب أنابينا وتستمد منه نحو 90% من نيتروجينها [4]. لا مبيدات ولا أسمدة في الدائرة.'],
- ['تنقية ماء السمك','N و P ← أزولا','دراسة على مياه البلطي الأحمر في نظام مُعاد التدوير بيّنت أن الأزولا تخفّض النيتروجين غير العضوي والفوسفات والمادة العضوية [5]، فيعود الماء صالحاً للسمك.'],
- ['البصمة الكربونية',fmt(co2/1000,2)+' طن CO₂/سنة','كل كيلوغرام نيتروجين مصنّع يكلّف 4.41 كغ CO₂ مكافئ عند التصنيع، و9.38 أخرى في الحقل [2]. احتسبنا التصنيع فقط ليبقى التقدير متحفّظاً.'],
- ['الاقتصاد الدائري','فضلات ← موارد','فضلات السمك تغذّي الأزولا؛ الأزولا تصبح سماداً للطماطم وعلفاً للبلطي ومنتوجاً للبيع؛ حمأة المرشح تُضاف للسماد؛ والماء يعود للحوض. لا شيء يُرمى.'],
- ['الأمن المائي','حتى 90% أقل','تشير الفاو إلى أن المزارع المتكاملة سمك–نبات قد تخفّض استهلاك الماء بنسبة 90% مقارنة بالزراعة التقليدية [7]، وهذا مهمّ في منطقة شحيحة المياه.'],
- ['الأمن الغذائي',fmt(prot/1000,2)+' طن بروتين','بروتين الأزولا الخام 19–30% من الوزن الجاف [1]، فهي علف محلي يقلّل استيراد الأعلاف، إلى جانب سمك البلطي والطماطم من نفس الماء.'],
- ['صحة الإنسان','بلا بقايا كيميائية','غذاء دون بقايا أسمدة أو مبيدات، وماء لا يُصرَّف محمّلاً بالنترات نحو الآبار والتربة، فيحمي مياه الشرب في المنطقة.']];
- $('#pills').innerHTML=P.map(p=>`<article><h3>${p[0]}</h3><div class="fig">${p[1]}</div><p>${p[2]}</p></article>`).join('')}
+ const f=[fmt(water)+' '+u.m3+o[1],t.pf[0],t.pf[1],fmt(co2/1000,2)+' '+u.t+' CO₂'+o[1],t.pf[2],t.pf[3],fmt(prot/1000,2)+' '+u.t+' '+t.pf[5],t.pf[4]];
+ $('#pills').innerHTML=t.p.map((x,i)=>`<article><h3>${esc(x[0])}</h3><div class="fig">${esc(f[i])}</div><p>${esc(x[1])}</p></article>`).join('')}
+const table=(H,R)=>`<thead><tr>${H.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${R.map(r=>`<tr>${r.map((c,i)=>`<td${i&&i<4&&r.length==5?' class="n"':''} data-l="${esc(H[i])}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+let onLang=()=>{};
+function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){}const t=T();
+ document.documentElement.lang=l;document.documentElement.dir=t.dir;document.title=t.title;
+ document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(typeof v=='string')e.textContent=v});
+ document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));
+ $('#qTab').innerHTML=table(t.qH,t.q);$('#cTab').innerHTML=table(t.cH,t.c);
+ $('#srcs').innerHTML=t.s.map((s,i)=>`<li><a href="${SRC_URL[i]}">${esc(s)}</a></li>`).join('');
+ calc();onLang()}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 ids.forEach(i=>$('#'+i).addEventListener('input',calc));
 $('#pump').addEventListener('input',()=>{$('#pumpV').textContent=$('#pump').value;calc()});
-calc();
+setLang(lang);
 
 // ---------- 3D ----------
 const view=$('#view'),labelsEl=$('#labels');
-if(!window.THREE){$('#load').textContent='تعذّر تحميل مكتبة الرسم ثلاثي الأبعاد.'}
+if(!window.THREE){$('#load').textContent=T().err}
 else{
 $('#load').remove();
 const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;
@@ -304,10 +383,9 @@ const flows=[];const mkFlow=(P,color,n)=>{const pts=P.map(p=>new THREE.Vector3(.
 mkFlow(SUP,0xffc14d,40);mkFlow([[3.2,.12,2.6],[3.92,.12,2.6],[3.92,3.7,2.6]],0xffc14d,12);mkFlow([[-3.92,.12,2.6],[-3.92,3.7,2.6]],0xffc14d,12);
 mkFlow([[.9,3.6,2.4],[.9,.08,2.4],[0,.08,2.4],[0,.08,-9.3],[0,.9,-9.3],[0,.9,-10.2]],0x7cc7ff,40);mkFlow([[-.9,3.6,2.4],[-.9,.08,2.4],[0,.08,2.4]],0x7cc7ff,12);
 // labels
-const lbs=[];const mk=(t,v,c='')=>{const e=document.createElement('div');e.className='lb '+c;e.textContent=t;labelsEl.appendChild(e);lbs.push({e,v:new THREE.Vector3(...v)})};
-mk('حوض البلطي الأحمر',[-3,1.6,PZ]);mk('مضخة',[3.2,1.2,-8.6],'a');mk('مرشح ترسيب',[3.2,1.9,-5],'a');mk('ماء غني بالمغذيات',[3.2,.9,-1],'a');
-mk('ماء منقّى يعود',[0,1,-3],'b');mk('شلال تهوية',[0,1.7,-10.2],'b');mk('صاعد التغذية',[3.92,4.3,2.6],'a');mk('رشّ علوي فوق كل حوض',[2.4,3.9,14],'a');
-mk('أحواض الأزولا — 4 طوابق ثابتة',[-2.4,4.5,26]);mk('فتحات تهوية جانبية',[4,3.8,40]);
+const lbs=[];const mk=(i,v,c='')=>{const e=document.createElement('div');e.className='lb '+c;labelsEl.appendChild(e);lbs.push({e,i,v:new THREE.Vector3(...v)})};
+mk(0,[-3,1.6,PZ]);mk(1,[3.2,1.2,-8.6],'a');mk(2,[3.2,1.9,-5],'a');mk(3,[3.2,.9,-1],'a');mk(4,[0,1,-3],'b');mk(5,[0,1.7,-10.2],'b');mk(6,[3.92,4.3,2.6],'a');mk(7,[2.4,3.9,14],'a');mk(8,[-2.4,4.5,26]);mk(9,[4,3.8,40]);
+onLang=()=>lbs.forEach(l=>l.e.textContent=T().L[l.i]);onLang();
 // toggles
 const bind=(id,f)=>{const c=$(id);c.onchange=()=>f(c.checked)};
 bind('#lCover',v=>cover.visible=v);let showFlow=true,showSpray=true,showNames=true;
