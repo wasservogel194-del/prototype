@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دائرة مغلقة أزولا وبلطي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مشروع بيئي جادّ يُعرض على شريك أو جهة تمويل: واضح، مرقّم، بلا مبالغة
+   IDEA: دائرة الماء نفسها: الحوض ← المضخة ← الأزولا ← الحوض، تُرى وهي تعمل
+   PICTURE: مشهد ثلاثي الأبعاد للحوض والبيت البلاستيكي والأنابيب مع تدفق الماء ورذاذه
+   COLOUR and TYPE: أزرق الماء، أخضر الأزولا، أحمر البلطي كلمسة حادة؛ IBM Plex Sans Arabic
+   LAYOUT: المشهد ولوحة التحكم، ثم حاسبة الأثر، ثم محاور الأثر الثمانية، ثم جودة الماء والمصادر */
+:root{color-scheme:light dark;--bg:light-dark(#f4f8f7,#0b1416);--ink:light-dark(#122026,#e6eff0);--mut:light-dark(#53666b,#9db2b6);--deep:#0d3b47;--leaf:#3f8a2e;--red:#e04a3a;--amber:#c98a1b;--line:light-dark(#d6e2e2,#213438);--card:light-dark(#fff,#12202a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+header.band{background:var(--deep);color:#e6f3f5;padding-bottom:20px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2{font-size:26px;line-height:1.2;margin:0 0 14px}h3{font-size:18px;margin:0 0 6px}
+.sub{color:#b5d3d8;max-width:70ch}
+.nav{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-bottom:12px}.nav a{color:#b5d3d8}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px}
+.kpis div{font-size:14px;color:#b5d3d8}.kpis b{display:block;font-size:24px;color:#fff;font-variant-numeric:tabular-nums}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 330px;background:var(--deep)}
+#view{position:relative;height:min(74vh,740px);min-height:420px;overflow:hidden;background:#d9e8e6}
+#view canvas{display:block;width:100%;height:100%}
+#labels{position:absolute;inset:0;pointer-events:none}
+.lb{position:absolute;white-space:nowrap;font-size:13px;padding:3px 8px;border-radius:6px;background:rgba(13,59,71,.9);color:#fff;transform:translate(-50%,-100%)}
+.lb.a{background:rgba(201,138,27,.95)}.lb.b{background:rgba(31,111,178,.95)}
+.cams{position:absolute;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px}
+.cams button{min-height:36px;padding:4px 12px;border-radius:18px;border:0;background:rgba(255,255,255,.93);color:#0d3b47;font:500 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#0d3b47;font-size:18px}
+aside{background:var(--card);padding:16px;overflow:auto;max-height:min(74vh,740px);border-inline-start:1px solid var(--line)}
+aside section{padding:12px 0;border-bottom:1px solid var(--line)}aside section:last-child{border:0}
+.tg{display:flex;flex-wrap:wrap;gap:6px}
+.tg label{display:flex;align-items:center;gap:6px;min-height:40px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:15px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--leaf)}
+input[type=range]{width:100%;height:36px;accent-color:var(--leaf)}
+.legend{display:grid;gap:6px;font-size:14px}.legend i{display:inline-block;width:26px;height:6px;border-radius:3px;margin-inline-end:8px;vertical-align:middle}
+.dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dash div{border:1px solid var(--line);border-radius:8px;padding:8px}.dash b{display:block;font-size:21px;font-variant-numeric:tabular-nums}
+.dash small,.note{color:var(--mut);font-size:13px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-content:start}
+.inputs label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.inputs input{min-height:44px;font:16px "IBM Plex Sans Arabic",sans-serif;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+input:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.out div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.out b{display:block;font-size:clamp(22px,2.6vw,30px);line-height:1.15;font-variant-numeric:tabular-nums}
+.out small{color:var(--mut);font-size:13px;display:block}
+.out .g b{color:var(--leaf)}.out .w b{color:#1f6fb2}.out .c b{color:#7a6a12}
+.pill{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.pill article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.pill .fig{font-size:24px;font-weight:700;color:var(--deep);margin:6px 0;font-variant-numeric:tabular-nums}
+:root[data-theme=dark] .pill .fig{color:#8fd3df}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pill .fig{color:#8fd3df}}
+.pill p{margin:0;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{color:var(--mut);font-size:14px}td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.warn{border-inline-start:4px solid var(--amber);background:light-dark(#fff7e3,#2a2311);padding:12px 14px;border-radius:6px}
+ol.src{font-size:14px;color:var(--mut);padding-inline-start:20px}ol.src a{color:var(--ink)}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.stage{grid-template-columns:1fr}#view{height:62vh}aside{max-height:none;border:0}.calc{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band">
+<nav class="nav"><a href="/">البيت الذكي ثلاثي الأبعاد</a><a href="#calc">حاسبة الأثر</a><a href="#impact">الأثر البيئي</a><a href="#quality">جودة الماء</a><a href="#src">المصادر</a></nav>
+<h1>دائرة مغلقة: ماء حوض البلطي الأحمر يسقي الأزولا ثم يعود نظيفاً</h1>
+<div class="sub">ماء الحوض المحمّل بفضلات السمك العضوية يُضخّ عبر الأنابيب إلى البيت البلاستيكي، ويُرشّ فوق أحواض الأزولا في 4 طوابق ثابتة، فتمتص الأزولا المغذيات وتعود المياه منقّاة ومهوّاة إلى الحوض. بلا أسمدة كيميائية، وبلا ضخ مستمر للمياه الجوفية.</div>
+<div class="kpis" id="kpis"></div>
+</header>
+
+<div class="stage">
+<div id="view"><div id="load">جارٍ تحميل النموذج ثلاثي الأبعاد…</div><div id="labels"></div>
+<div class="cams"><button data-c="0">الدائرة كاملة</button><button data-c="1">الحوض والمضخة</button><button data-c="2">داخل البيت</button><button data-c="3">الرشّ فوق الأحواض</button></div>
+</div>
+<aside>
+<section><h3>مسار الماء</h3><div class="legend">
+<div><i style="background:#c98a1b"></i>ماء غني بالمواد العضوية (ذهاب)</div>
+<div><i style="background:#2f8fe0"></i>ماء منقّى ومهوّى (عودة)</div>
+<div><i style="background:#3f8a2e"></i>الأزولا تمتص النيتروجين والفوسفور</div>
+</div></section>
+<section><h3>طبقات العرض</h3><div class="tg">
+<label><input type="checkbox" id="lCover" checked>الغطاء البلاستيكي</label>
+<label><input type="checkbox" id="lFlow" checked>تدفق الماء</label>
+<label><input type="checkbox" id="lSpray" checked>الرشّ العلوي</label>
+<label><input type="checkbox" id="lNames" checked>أسماء الأجزاء</label>
+</div></section>
+<section><h3>المضخة</h3>
+<label class="note" for="pump">التدفق: <b id="pumpV">6</b> م³/ساعة</label>
+<input type="range" id="pump" min="0" max="15" step="1" value="6">
+<div class="note">دورة كاملة لماء الحوض كل <b id="turn">--</b> ساعة (حجم الحوض من الحاسبة).</div></section>
+<section><h3>قراءات الدائرة <span class="note">(محاكاة)</span></h3>
+<div class="dash">
+<div><small>أمونيا عند الذهاب</small><b id="r1">--</b></div>
+<div><small>أمونيا عند العودة</small><b id="r2">--</b></div>
+<div><small>أكسجين مذاب (عودة)</small><b id="r3">--</b></div>
+<div><small>حرارة الماء</small><b id="r4">--</b></div>
+</div><div class="note" style="margin-top:6px">ملغ/ل. تنخفض الأمونيا كلما زاد زمن بقاء الماء فوق الأزولا، ويرتفع الأكسجين بفضل الرشّ.</div></section>
+</aside>
+</div>
+
+<section class="band" id="calc">
+<h2>حاسبة الأثر السنوي</h2>
+<div class="calc">
+<div class="inputs">
+<label>عدد البيوت البلاستيكية<input type="number" id="nG" value="1" min="1" max="200"></label>
+<label>مساحة الأزولا في البيت (م²)<input type="number" id="area" value="968" min="10"></label>
+<label>المردود (غ/م²/يوم)<input type="number" id="yld" value="200" min="0"></label>
+<label>سعر البيع (دج/كغ)<input type="number" id="price" value="35" min="0"></label>
+<label>حجم حوض البلطي (م³)<input type="number" id="vol" value="300" min="1"></label>
+<label>تجديد الماء اليومي دون الدائرة (%)<input type="number" id="exO" value="10" min="0" step="0.5"></label>
+<label>تعويض يومي مع الدائرة (%)<input type="number" id="exC" value="1" min="0" step="0.5"></label>
+<label>المادة الجافة في الأزولا الطازجة (%)<input type="number" id="dm" value="6" min="1" step="0.5"></label>
+<label>النيتروجين في المادة الجافة (%)<input type="number" id="nPct" value="4" min="0" step="0.5"></label>
+</div>
+<div>
+<div class="out" id="out"></div>
+<p class="note">طريقة الحساب: الأزولا الطازجة × المادة الجافة × نسبة النيتروجين = نيتروجين عضوي يحلّ محلّ سماد مصنّع. اليوريا = النيتروجين ÷ 0.46. الكربون المتجنَّب = النيتروجين × 4.41 كغ CO₂ مكافئ (انبعاثات التصنيع فقط، تقدير متحفّظ [2]). البروتين = المادة الجافة × 24% (وسط مجال 19–30% [1]). الماء الموفَّر = حجم الحوض × (التجديد دون الدائرة − التعويض معها) × 365. القيم الافتراضية للتجديد والمادة الجافة تقديرات قابلة للتعديل.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="impact" style="padding-top:0">
+<h2>محاور الأثر</h2>
+<div class="pill" id="pills"></div>
+</section>
+
+<section class="band" id="quality" style="padding-top:0">
+<h2>جودة الماء المشتركة بين السمك والأزولا</h2>
+<p class="warn">النقطة الحرجة هي الحموضة: البلطي يفضّل ماءً متعادلاً إلى قاعدي خفيف، والأزولا تنمو أفضل في ماء حمضي خفيف إلى متعادل. لذلك تُدار الدائرة على مجال مشترك ضيّق حول 6.8–7.2، مع حساس pH عند الذهاب والعودة.</p>
+<table class="stack"><thead><tr><th>المؤشر</th><th>البلطي الأحمر</th><th>الأزولا</th><th>هدف الدائرة</th><th>الإجراء</th></tr></thead><tbody>
+<tr><td>الحرارة</td><td class="n">25–30 م°</td><td class="n">20–30 م°</td><td class="n">24–28 م°</td><td>تظليل وتهوية جانبية طبيعية بفتح جوانب البيت</td></tr>
+<tr><td>pH</td><td class="n">6.5–8.5</td><td class="n">5.5–7</td><td class="n">6.8–7.2</td><td>إنذار عند الخروج عن المجال</td></tr>
+<tr><td>الأكسجين المذاب</td><td class="n">5 ملغ/ل فأكثر</td><td>يستفيد الجذر من الماء المهوّى</td><td class="n">5 ملغ/ل فأكثر</td><td>الرشّ العلوي + شلال العودة إلى الحوض</td></tr>
+<tr><td>الأمونيا الحرّة</td><td class="n">أقل من 0.05 ملغ/ل</td><td>تمتصها مصدراً للنيتروجين</td><td class="n">أقل من 0.05</td><td>زيادة التدفق نحو الأزولا</td></tr>
+<tr><td>النتريت</td><td class="n">أقل من 1 ملغ/ل</td><td>—</td><td class="n">أقل من 0.5</td><td>مرشح حيوي قبل البيت</td></tr>
+<tr><td>المواد الصلبة</td><td>تعكّر الماء</td><td>تغطي الأحواض</td><td>تُزال قبل الضخ</td><td>مرشح ترسيب، والحمأة تذهب للسماد</td></tr>
+</tbody></table>
+<p class="note">قيم إرشادية عامة يُستحسن ضبطها بالتجربة الميدانية على سلالتكم ومياهكم.</p>
+</section>
+
+<section class="band" style="padding-top:0">
+<h2>مكوّنات النموذج الأولي</h2>
+<table class="stack"><thead><tr><th>الجزء</th><th>الوصف</th><th>ملاحظة</th></tr></thead><tbody>
+<tr><td>حوض البلطي الأحمر</td><td>حوض خرساني أو مبطّن بجانب البيت (10 × 8 م في النموذج)</td><td>نقطة البداية والنهاية للدائرة</td></tr>
+<tr><td>مضخة + مرشح ترسيب</td><td>مضخة غاطسة، ثم خزان ترسيب يحجز الفضلات الصلبة</td><td>الحمأة تُخلط بالأزولا لصنع سماد الطماطم</td></tr>
+<tr><td>صاعد التغذية</td><td>أنبوب عمودي في كل نصف يوزّع الماء على الطوابق الأربعة</td><td>صمام لكل طابق لضبط التدفق</td></tr>
+<tr><td>أنابيب الرشّ العلوية</td><td>أنبوبان مثقّبان فوق كل حوض على ارتفاع 40 سم</td><td>القطرات الساقطة تزيد الأكسجين المذاب وتوزّع المغذيات بالتساوي</td></tr>
+<tr><td>أحواض الأزولا</td><td>4 طوابق ثابتة × 9 وحدات × نصفان = 72 حوضاً</td><td>بدون آلة رفع: ارتفاعات ثابتة 45/135/225/315 سم</td></tr>
+<tr><td>فتحات الفائض والتصريف</td><td>فائض في كل حوض يثبّت العمق عند 8 سم</td><td>الماء ينزل بالجاذبية دون مضخة ثانية</td></tr>
+<tr><td>خط العودة + شلال</td><td>أنبوب يعيد الماء المنقّى ويصبّه من ارتفاع في الحوض</td><td>تهوية إضافية للسمك</td></tr>
+<tr><td>التهوية</td><td>جوانب قابلة للفتح وشبكة تظليل</td><td>بدون جدار تبريد</td></tr>
+<tr><td>الحساسات</td><td>pH، أكسجين، حرارة، مستوى، أمونيا (ذهاب وعودة)</td><td>إنذار على الهاتف</td></tr>
+</tbody></table>
+</section>
+
+<section class="band" id="src" style="padding-top:0">
+<h2>المصادر</h2>
+<ol class="src">
+<li><a href="https://fao.org/4/i1141e/i1141e02.pdf">FAO — Azolla: بروتين خام 19–30%، تضاعف الكتلة في 3–10 أيام، تثبيت حتى 2–3 كغ نيتروجين/هكتار/يوم</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5617264/table/st01">PNAS (GREET) — تصنيع السماد النيتروجيني 4.41 كغ CO₂ مكافئ/كغ N، وانبعاثات الحقل 9.38</a></li>
+<li><a href="https://agris.fao.org/search/zh/records/6471cc8477fd37171a6fa2f8">FAO AGRIS — نسبة النيتروجين في الأزولا 4% من الوزن الجاف</a></li>
+<li><a href="https://downloads.unido.org/ot/47/94/4794447/10001-15000_13972.pdf">UNIDO — الأزولا تستمد نحو 90% من نيتروجينها بالتثبيت الحيوي</a></li>
+<li><a href="https://etd.repository.ugm.ac.id/penelitian/detail/282701">UGM — الأزولا تخفّض النيتروجين غير العضوي والفوسفات في مياه البلطي الأحمر ضمن نظام مُعاد التدوير</a></li>
+<li><a href="https://extension.rwfm.tamu.edu/wp-content/uploads/sites/8/2013/10/Water-Usage-in-Recirculating-AquacultureAquaponic-Systems.pdf">Texas A&amp;M — الأنظمة المعاد تدويرها تستهلك ماءً أقل بـ90–99%، والتعويض اليومي أقل من 1%</a></li>
+<li><a href="https://www.fao.org/newsroom/story/Every-drop-counts">FAO — المزارع المتكاملة سمك–نبات قد تخفّض استهلاك الماء بنسبة 90%</a></li>
+<li><a href="https://www.britannica.com/technology/aquaponics">Britannica — الأنظمة المتكاملة تعيد استعمال 95–99% من مائها</a></li>
+</ol>
+<p class="note">النموذج تصوّر أولي؛ القراءات والحركة في المشهد محاكاة، ونتائج الحاسبة تقديرات تتغيّر مع المدخلات.</p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const fmt=(n,d=0)=>Number(n).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+// ---------- calculator ----------
+const ids=['nG','area','yld','price','vol','exO','exC','dm','nPct'];
+const st={};
+function calc(){ids.forEach(i=>{st[i]=Math.max(0,parseFloat($('#'+i).value)||0)});
+ const fresh=st.nG*st.area*st.yld/1000*365, dry=fresh*st.dm/100, N=dry*st.nPct/100, urea=N/.46, co2=N*4.41, prot=dry*.24,
+  water=st.vol*Math.max(0,st.exO-st.exC)/100*365, rev=fresh*st.price;
+ const O=[['g','أزولا طازجة',fmt(fresh/1000,1)+' طن/سنة','≈ '+fmt(fresh/365)+' كغ يومياً'],
+  ['w','مياه جوفية موفَّرة',fmt(water)+' م³/سنة','مقارنة بتجديد '+st.exO+'% يومياً'],
+  ['g','نيتروجين عضوي',fmt(N)+' كغ/سنة','يعادل '+fmt(urea)+' كغ يوريا'],
+  ['c','كربون متجنَّب',fmt(co2/1000,2)+' طن CO₂','من تصنيع السماد فقط'],
+  ['g','بروتين نباتي',fmt(prot/1000,2)+' طن/سنة','علف للسمك والدواجن'],
+  ['','الإيراد',fmt(rev)+' دج/سنة','≈ '+fmt(rev/12)+' دج شهرياً']];
+ $('#out').innerHTML=O.map(o=>`<div class="${o[0]}"><small>${o[1]}</small><b>${o[2]}</b><small>${o[3]}</small></div>`).join('');
+ $('#kpis').innerHTML=[[fmt(fresh/1000,1)+' طن','أزولا سنوياً'],[fmt(water)+' م³','ماء جوفي موفَّر سنوياً'],[fmt(co2/1000,2)+' طن','CO₂ متجنَّب'],['0 كغ','أسمدة كيميائية']].map(k=>`<div><b>${k[0]}</b>${k[1]}</div>`).join('');
+ const p=+$('#pump').value;$('#turn').textContent=p?fmt(st.vol/p,1):'—';
+ pills(water,N,co2,prot)}
+function pills(water,N,co2,prot){const P=[
+ ['حماية المياه الجوفية',fmt(water)+' م³/سنة','الماء نفسه يدور بين الحوض والبيت، ولا يُضاف إلا ما يتبخّر. الأنظمة المعاد تدويرها تعوّض أقل من 1% يومياً وتستهلك ماءً أقل بـ90–99% من أنظمة تربية السمك الأخرى [6].'],
+ ['بدون مواد كيميائية','0 سماد مصنّع','فضلات السمك هي مصدر التغذية، والأزولا تثبّت نيتروجين الهواء بالتعايش مع طحلب أنابينا وتستمد منه نحو 90% من نيتروجينها [4]. لا مبيدات ولا أسمدة في الدائرة.'],
+ ['تنقية ماء السمك','N و P ← أزولا','دراسة على مياه البلطي الأحمر في نظام مُعاد التدوير بيّنت أن الأزولا تخفّض النيتروجين غير العضوي والفوسفات والمادة العضوية [5]، فيعود الماء صالحاً للسمك.'],
+ ['البصمة الكربونية',fmt(co2/1000,2)+' طن CO₂/سنة','كل كيلوغرام نيتروجين مصنّع يكلّف 4.41 كغ CO₂ مكافئ عند التصنيع، و9.38 أخرى في الحقل [2]. احتسبنا التصنيع فقط ليبقى التقدير متحفّظاً.'],
+ ['الاقتصاد الدائري','فضلات ← موارد','فضلات السمك تغذّي الأزولا؛ الأزولا تصبح سماداً للطماطم وعلفاً للبلطي ومنتوجاً للبيع؛ حمأة المرشح تُضاف للسماد؛ والماء يعود للحوض. لا شيء يُرمى.'],
+ ['الأمن المائي','حتى 90% أقل','تشير الفاو إلى أن المزارع المتكاملة سمك–نبات قد تخفّض استهلاك الماء بنسبة 90% مقارنة بالزراعة التقليدية [7]، وهذا مهمّ في منطقة شحيحة المياه.'],
+ ['الأمن الغذائي',fmt(prot/1000,2)+' طن بروتين','بروتين الأزولا الخام 19–30% من الوزن الجاف [1]، فهي علف محلي يقلّل استيراد الأعلاف، إلى جانب سمك البلطي والطماطم من نفس الماء.'],
+ ['صحة الإنسان','بلا بقايا كيميائية','غذاء دون بقايا أسمدة أو مبيدات، وماء لا يُصرَّف محمّلاً بالنترات نحو الآبار والتربة، فيحمي مياه الشرب في المنطقة.']];
+ $('#pills').innerHTML=P.map(p=>`<article><h3>${p[0]}</h3><div class="fig">${p[1]}</div><p>${p[2]}</p></article>`).join('')}
+ids.forEach(i=>$('#'+i).addEventListener('input',calc));
+$('#pump').addEventListener('input',()=>{$('#pumpV').textContent=$('#pump').value;calc()});
+calc();
+
+// ---------- 3D ----------
+const view=$('#view'),labelsEl=$('#labels');
+if(!window.THREE){$('#load').textContent='تعذّر تحميل مكتبة الرسم ثلاثي الأبعاد.'}
+else{
+$('#load').remove();
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;
+view.prepend(R.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xd9e8e6);scene.fog=new THREE.Fog(0xd9e8e6,90,220);
+const cam=new THREE.PerspectiveCamera(45,1,.1,400),ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.495;
+cam.position.set(30,24,-34);ctl.target.set(0,1.5,8);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a9a80,.75));
+const sun=new THREE.DirectionalLight(0xffffff,.8);sun.position.set(-25,40,-10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40,far:130});sun.target.position.set(0,0,15);scene.add(sun,sun.target);
+const mat=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7,metalness:.1},o));
+const box=(w,h,d,m,x,y,z,p=scene,sh=true)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);b.castShadow=sh;b.receiveShadow=true;p.add(b);return b};
+const M={steel:mat(0x9aa5ad,{metalness:.6,roughness:.4}),white:mat(0xf1f3f0),amber:mat(0xc98a1b,{roughness:.35}),blue:mat(0x2f8fe0,{roughness:.35}),
+ water:mat(0x3d7d96,{roughness:.15,metalness:.2}),concrete:mat(0xb8b6ad,{roughness:.95}),dark:mat(0x3b4447),
+ led:new THREE.MeshStandardMaterial({color:0xffe6ff,emissive:0xff66dd,emissiveIntensity:1.3})};
+// pipe between points
+const pipe=(a,b,r,m,p=scene)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),L=A.distanceTo(B);const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,10),m);
+ c.position.copy(A).add(B).multiplyScalar(.5);c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),B.clone().sub(A).normalize());p.add(c);return c};
+const g=new THREE.Mesh(new THREE.PlaneGeometry(180,180),mat(0xcdbf97,{roughness:1}));g.rotation.x=-Math.PI/2;g.position.z=15;g.receiveShadow=true;scene.add(g);
+box(8,.06,50,M.concrete,0,.03,25,scene,false);
+// greenhouse shell (no cooling wall; roll-up side vents shown as darker band)
+const prof=[[-4,0],[-4,4.3]];for(let i=1;i<16;i++){const t=Math.PI-i*Math.PI/16;prof.push([4*Math.cos(t),4.3+1.9*Math.sin(t)])}prof.push([4,4.3],[4,0]);
+const cg=new THREE.BufferGeometry(),pos=[],idx=[];prof.forEach(([x,y])=>pos.push(x,y,0,x,y,50));
+for(let i=0;i<prof.length-1;i++){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}
+cg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));cg.setIndex(idx);cg.computeVertexNormals();
+const coverMat=new THREE.MeshStandardMaterial({color:0xeef8ff,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false});
+const cover=new THREE.Group();scene.add(cover);cover.add(new THREE.Mesh(cg,coverMat));
+const sh=new THREE.Shape(prof.map(([x,y])=>new THREE.Vector2(x,y))),sh0=sh.clone(),door=new THREE.Path();
+door.moveTo(-1,0);door.lineTo(1,0);door.lineTo(1,2.6);door.lineTo(-1,2.6);door.lineTo(-1,0);sh0.holes.push(door);
+cover.add(new THREE.Mesh(new THREE.ShapeGeometry(sh0),coverMat));const e1=new THREE.Mesh(new THREE.ShapeGeometry(sh),coverMat);e1.position.z=50;cover.add(e1);
+const ribG=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(prof.map(([x,y])=>new THREE.Vector3(x,y,0)),false,'centripetal'),60,.045,5);
+for(let z=0;z<=50;z+=2.5){const r=new THREE.Mesh(ribG,M.steel);r.position.z=z;cover.add(r)}
+const ventM=new THREE.MeshStandardMaterial({color:0x2d5a3a,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false});
+[-4.01,4.01].forEach(x=>{const v=new THREE.Mesh(new THREE.PlaneGeometry(50,1.4),ventM);v.rotation.y=Math.PI/2;v.position.set(x,3.3,25);cover.add(v)});
+// azolla texture
+const cv=document.createElement('canvas');cv.width=cv.height=256;const cx=cv.getContext('2d');cx.fillStyle='#4f9a3a';cx.fillRect(0,0,256,256);
+for(let i=0;i<2600;i++){const v=110+Math.random()*90|0;cx.fillStyle=`rgb(${v*.45|0},${v},${v*.35|0})`;cx.beginPath();cx.arc(Math.random()*256,Math.random()*256,1+Math.random()*3,0,7);cx.fill()}
+const azTex=new THREE.CanvasTexture(cv);azTex.wrapS=azTex.wrapT=THREE.RepeatWrapping;azTex.repeat.set(3,5);
+const azM=new THREE.MeshStandardMaterial({map:azTex,roughness:.9});
+// fixed racks with overhead spray pipes
+const TY=[.45,1.35,2.25,3.15],Z0=3,MOD=5,NM=9,RX=[-2.4,2.4],sprays=[],spraysObj=[];
+const dropGeo=new THREE.SphereGeometry(.03,5,3),dropMat=new THREE.MeshBasicMaterial({color:0xbfe9ff});
+RX.forEach(rx=>{const s=Math.sign(rx);
+ for(let k=0;k<=NM;k++){const z=Z0+k*MOD;[s*1,s*3.8].forEach(x=>box(.1,4,.1,M.steel,x,2,z))}
+ [s*1,s*3.8].forEach(x=>box(.1,.12,45,M.steel,x,4.02,25.5));
+ pipe([s*3.92,.08,2.6],[s*3.92,3.75,2.6],.07,M.amber); // feed riser
+ pipe([s*.9,3.6,2.4],[s*.9,.08,2.4],.07,M.blue); // return riser
+ TY.forEach((y,t)=>{
+  box(.12,.08,45,M.steel,rx-1.4,y-.02,25.5);box(.12,.08,45,M.steel,rx+1.4,y-.02,25.5);
+  for(let m=0;m<NM;m++){const zc=Z0+m*MOD+2.5;
+   box(2.8,.04,4.8,M.white,rx,y+.02,zc);box(.04,.2,4.8,M.white,rx-1.38,y+.12,zc);box(.04,.2,4.8,M.white,rx+1.38,y+.12,zc);
+   box(2.8,.2,.04,M.white,rx,y+.12,zc-2.38);box(2.8,.2,.04,M.white,rx,y+.12,zc+2.38);
+   const a=new THREE.Mesh(new THREE.PlaneGeometry(2.72,4.72),azM);a.rotation.x=-Math.PI/2;a.position.set(rx,y+.135,zc);a.receiveShadow=true;scene.add(a);
+   if(t>0)[-.9,.9].forEach(dx=>box(.07,.025,4.5,M.led,rx+dx,y-.08,zc,scene,false));
+  }
+  // two perforated spray pipes above trays (40 cm)
+  [-.6,.6].forEach(dx=>pipe([rx+dx,y+.42,3],[rx+dx,y+.42,48],.03,M.amber));
+  pipe([s*3.92,y+.42,2.6],[rx-.6,y+.42,2.6],.035,M.amber);pipe([rx-.6,y+.42,2.6],[rx+.6,y+.42,2.6],.035,M.amber);
+  [-.6,.6].forEach(dx=>{pipe([rx+dx,y+.42,2.6],[rx+dx,y+.42,3],.035,M.amber)});
+  // overflow to return riser
+  pipe([rx-s*1.45,y-.06,3],[rx-s*1.45,y-.06,48],.035,M.blue);pipe([rx-s*1.45,y-.06,2.4],[rx-s*1.45,y-.06,3],.035,M.blue);
+  const im=new THREE.InstancedMesh(dropGeo,dropMat,140);scene.add(im);spraysObj.push(im);
+  const D=[];for(let i=0;i<140;i++)D.push({x:rx+(i%2?.6:-.6)+(Math.random()-.5)*.25,z:3.3+Math.random()*44.4,p:Math.random()});
+  sprays.push({im,y,D});
+ });
+ for(let m=0;m<NM;m++)[-.9,.9].forEach(dx=>box(.07,.025,4.5,M.led,rx+dx,3.9,Z0+m*MOD+2.5,scene,false));
+});
+// pond outside, red tilapia
+const PZ=-14;box(10.6,.7,8.6,M.concrete,0,.35,PZ);
+const pw=new THREE.Mesh(new THREE.BoxGeometry(10,.62,8),mat(0x2f6f7d,{transparent:true,opacity:.72,roughness:.1}));pw.position.set(0,.36,PZ);scene.add(pw);
+const fishG=new THREE.SphereGeometry(.22,10,6);fishG.scale(1.9,.8,.6);const fishM=mat(0xe04a3a,{roughness:.4});const fish=[];
+for(let i=0;i<34;i++){const f=new THREE.Mesh(fishG,fishM);scene.add(f);fish.push({f,r:1+Math.random()*3,a:Math.random()*6.3,sp:.3+Math.random()*.4,y:.18+Math.random()*.3,cx:(Math.random()-.5)*4,cz:PZ+(Math.random()-.5)*2.5})}
+// pump, settling filter
+box(.8,.6,.8,M.dark,3.2,.3,-8.6);
+const filt=new THREE.Mesh(new THREE.CylinderGeometry(.7,.5,1.4,16),mat(0x6c7a7e));filt.position.set(3.2,.7,-5);scene.add(filt);
+// supply path (amber) & return path (blue)
+const SUP=[[3.2,.4,-9.2],[3.2,.35,-8.6],[3.2,.25,-5.7],[3.2,.12,-4.3],[3.2,.12,2.6],[-3.92,.12,2.6]];
+const SUP2=[[3.2,.12,2.6],[3.92,.12,2.6]];
+const RET=[[-.9,.08,2.4],[.9,.08,2.4],[0,.08,2.4],[0,.08,-9.3],[0,.9,-9.3],[0,.9,-10.2]];
+[SUP,SUP2].forEach(P=>{for(let i=0;i<P.length-1;i++)pipe(P[i],P[i+1],.08,M.amber)});
+for(let i=0;i<RET.length-1;i++)pipe(RET[i],RET[i+1],.08,M.blue);
+// cascade at return outfall
+const cas=new THREE.InstancedMesh(dropGeo,new THREE.MeshBasicMaterial({color:0xd6f2ff}),60);scene.add(cas);
+// flow dots
+const flows=[];const mkFlow=(P,color,n)=>{const pts=P.map(p=>new THREE.Vector3(...p)),curve=new THREE.CurvePath();for(let i=0;i<pts.length-1;i++)curve.add(new THREE.LineCurve3(pts[i],pts[i+1]));
+ const im=new THREE.InstancedMesh(new THREE.SphereGeometry(.11,8,6),new THREE.MeshBasicMaterial({color}),n);scene.add(im);flows.push({curve,im,n,ph:0,len:curve.getLength()})};
+mkFlow(SUP,0xffc14d,40);mkFlow([[3.2,.12,2.6],[3.92,.12,2.6],[3.92,3.7,2.6]],0xffc14d,12);mkFlow([[-3.92,.12,2.6],[-3.92,3.7,2.6]],0xffc14d,12);
+mkFlow([[.9,3.6,2.4],[.9,.08,2.4],[0,.08,2.4],[0,.08,-9.3],[0,.9,-9.3],[0,.9,-10.2]],0x7cc7ff,40);mkFlow([[-.9,3.6,2.4],[-.9,.08,2.4],[0,.08,2.4]],0x7cc7ff,12);
+// labels
+const lbs=[];const mk=(t,v,c='')=>{const e=document.createElement('div');e.className='lb '+c;e.textContent=t;labelsEl.appendChild(e);lbs.push({e,v:new THREE.Vector3(...v)})};
+mk('حوض البلطي الأحمر',[-3,1.6,PZ]);mk('مضخة',[3.2,1.2,-8.6],'a');mk('مرشح ترسيب',[3.2,1.9,-5],'a');mk('ماء غني بالمغذيات',[3.2,.9,-1],'a');
+mk('ماء منقّى يعود',[0,1,-3],'b');mk('شلال تهوية',[0,1.7,-10.2],'b');mk('صاعد التغذية',[3.92,4.3,2.6],'a');mk('رشّ علوي فوق كل حوض',[2.4,3.9,14],'a');
+mk('أحواض الأزولا — 4 طوابق ثابتة',[-2.4,4.5,26]);mk('فتحات تهوية جانبية',[4,3.8,40]);
+// toggles
+const bind=(id,f)=>{const c=$(id);c.onchange=()=>f(c.checked)};
+bind('#lCover',v=>cover.visible=v);let showFlow=true,showSpray=true,showNames=true;
+bind('#lFlow',v=>{showFlow=v;flows.forEach(f=>f.im.visible=v)});bind('#lSpray',v=>{showSpray=v;spraysObj.forEach(o=>o.visible=v);cas.visible=v});
+bind('#lNames',v=>showNames=v);
+const CAMS=[[[30,24,-34],[0,1.5,8]],[[13,8,-22],[1,.5,-9]],[[0,2.2,1.2],[0,1.6,30]],[[3.6,2.8,9],[2.4,1.6,16]]];let tw=null;
+document.querySelectorAll('.cams button').forEach(b=>b.onclick=()=>{const[p,t]=CAMS[b.dataset.c];tw={p0:cam.position.clone(),t0:ctl.target.clone(),p:new THREE.Vector3(...p),t:new THREE.Vector3(...t),k:0}});
+const fit=()=>{const w=view.clientWidth,h=view.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};const ro=new ResizeObserver(fit);ro.observe(view);fit();
+const m4=new THREE.Matrix4(),v3=new THREE.Vector3(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last=performance.now(),acc=0,T=0;
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
+ const pump=+$('#pump').value,q=pump/6,mv=reduce?0:1;
+ flows.forEach(f=>{f.ph=(f.ph+dt*q*mv*1.2/f.len*4)%1;for(let i=0;i<f.n;i++){const u=(i/f.n+f.ph)%1;f.curve.getPointAt(u,v3);m4.makeTranslation(v3.x,v3.y,v3.z);f.im.setMatrixAt(i,m4)}f.im.instanceMatrix.needsUpdate=true;f.im.visible=showFlow&&pump>0});
+ sprays.forEach(s=>{s.D.forEach((d,i)=>{d.p=(d.p+dt*1.6*mv*(q>0?1:0))%1;m4.makeTranslation(d.x,s.y+.4-d.p*.27,d.z);s.im.setMatrixAt(i,m4)});s.im.instanceMatrix.needsUpdate=true;s.im.visible=showSpray&&pump>0});
+ for(let i=0;i<60;i++){const p=((i/60)+T*1.3*mv)%1;m4.makeTranslation((Math.sin(i*7)*.12),.9-p*.55,-10.25-p*.35);cas.setMatrixAt(i,m4)}cas.instanceMatrix.needsUpdate=true;cas.visible=showSpray&&pump>0;
+ fish.forEach(o=>{o.a+=dt*o.sp*mv;o.f.position.set(o.cx+Math.cos(o.a)*o.r,o.y,o.cz+Math.sin(o.a)*o.r*.6);o.f.rotation.y=-o.a})
+ acc+=dt;if(acc>.5){acc=0;const res=pump?Math.min(1,6/pump*.35):1,inA=.9+.1*Math.sin(T/9),out=pump?inA*(.25+.5*(1-res)):0;
+  $('#r1').textContent=pump?inA.toFixed(2):'—';$('#r2').textContent=pump?out.toFixed(2):'—';$('#r3').textContent=pump?(6.1+.6*Math.min(1,q)+.2*Math.sin(T/7)).toFixed(1):'—';$('#r4').textContent=(26.2+.5*Math.sin(T/15)).toFixed(1)+'°'}
+ if(tw){tw.k=Math.min(1,tw.k+dt*1.2);const k=1-(1-tw.k)**3;cam.position.lerpVectors(tw.p0,tw.p,k);ctl.target.lerpVectors(tw.t0,tw.t,k);if(tw.k>=1)tw=null}
+ ctl.update();R.render(scene,cam);
+ const w=view.clientWidth,h=view.clientHeight;lbs.forEach(l=>{if(!showNames){l.e.style.display='none';return}v3.copy(l.v).project(cam);
+  if(v3.z>1||Math.abs(v3.x)>1.1||Math.abs(v3.y)>1.1){l.e.style.display='none';return}l.e.style.display='';l.e.style.left=((v3.x+1)/2*w)+'px';l.e.style.top=((1-v3.y)/2*h)+'px'});
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>
