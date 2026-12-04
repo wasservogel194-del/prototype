@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>إيكوفيد EcoFeed — فيديو ترويجي</title>
+<style>
+@font-face{font-family:Taj;src:url(fonts/Tajawal-Regular.ttf);font-weight:400}
+@font-face{font-family:Taj;src:url(fonts/Tajawal-Bold.ttf);font-weight:700}
+@font-face{font-family:Taj;src:url(fonts/Tajawal-ExtraBold.ttf);font-weight:800}
+html,body{margin:0;padding:0;background:#06261c;overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Taj,sans-serif;color:#fff}
+canvas{position:absolute;inset:0}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+[data-a]{opacity:0;will-change:transform,opacity}
+.logo{width:260px;height:260px}
+.brand-ar{font-weight:800;font-size:190px;line-height:1;margin-top:10px;letter-spacing:2px;
+  background:linear-gradient(180deg,#ffffff 0%,#c9f2a8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 30px rgba(0,0,0,.35))}
+.brand-en{font-weight:700;font-size:64px;letter-spacing:22px;direction:ltr;color:#9be36b;margin-top:6px}
+.tagline{font-size:52px;font-weight:700;margin-top:34px;color:#fff8e1;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+.title{font-weight:800;font-size:92px;margin:0 0 50px;text-shadow:0 6px 30px rgba(0,0,0,.4)}
+.title span{color:#f2b705}
+.row{display:flex;gap:60px;align-items:center}
+.bullets{display:flex;flex-direction:column;gap:28px;width:900px}
+.card{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);border-radius:28px;padding:26px 34px;
+  display:flex;align-items:center;gap:26px;font-size:44px;font-weight:700;backdrop-filter:blur(6px);box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.card .ic{font-size:62px;line-height:1}
+.card small{display:block;font-size:30px;font-weight:400;color:#d6f0c8;margin-top:6px}
+.bubble{width:620px;height:620px;border-radius:50%;border:6px solid rgba(155,227,107,.7);box-shadow:0 0 80px rgba(155,227,107,.35),inset 0 0 80px rgba(0,0,0,.4);overflow:hidden;position:relative}
+.bubble canvas{position:absolute;inset:0}
+.grid{display:grid;grid-template-columns:repeat(4,360px);gap:34px}
+.animal{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:2px solid rgba(255,255,255,.2);border-radius:34px;
+  height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.animal .e{font-size:120px;line-height:1.1}
+.animal .n{font-size:46px;font-weight:800;margin-top:10px}
+.animal.fish{background:linear-gradient(160deg,rgba(80,180,255,.35),rgba(40,120,200,.12));border-color:rgba(140,210,255,.5)}
+.benefits{display:grid;grid-template-columns:repeat(2,760px);gap:36px}
+.benefits .card{height:170px}
+.steps{display:flex;align-items:center;gap:30px}
+.step{width:430px;height:400px;border-radius:40px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.step .num{width:76px;height:76px;border-radius:50%;background:#f2b705;color:#0f3b2c;font-weight:800;font-size:44px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.step .e{font-size:120px;line-height:1.1}
+.step .n{font-size:48px;font-weight:800;margin-top:12px}
+.step .d{font-size:27px;color:#d6f0c8;margin-top:8px;padding:0 20px}
+.arrow{font-size:90px;color:#9be36b;font-weight:800}
+.forms{margin-top:56px;font-size:44px;font-weight:700;color:#fff8e1;background:rgba(15,59,44,.7);padding:18px 48px;border-radius:60px;border:2px solid rgba(242,183,5,.6)}
+.cta{margin-top:44px;font-size:46px;font-weight:700;background:#f2b705;color:#0f3b2c;padding:22px 60px;border-radius:70px;box-shadow:0 14px 40px rgba(242,183,5,.35)}
+.contact{margin-top:26px;font-size:40px;font-weight:700;direction:ltr;color:#fff}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+.bar{position:absolute;bottom:0;left:0;height:8px;background:linear-gradient(90deg,#f2b705,#9be36b)}
+.wm{position:absolute;top:44px;left:60px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:38px;opacity:0}
+.wm svg{width:58px;height:58px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1920" height="1080"></canvas>
+
+  <!-- Scene 1: logo -->
+  <div class="scene" data-s="0,5.8">
+    <svg class="logo" data-a="0.3" data-k="pop" viewBox="0 0 200 200" id="logoSvg">
+      <defs>
+        <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9be36b"/><stop offset="1" stop-color="#3f8a2e"/></linearGradient>
+        <linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd3ff"/><stop offset="1" stop-color="#1e7fc0"/></linearGradient>
+      </defs>
+      <g id="logoG"><circle cx="100" cy="100" r="94" fill="#0f3b2c" stroke="#f2b705" stroke-width="6"/>
+      <path d="M100 34 C150 52 160 110 112 150 C104 156 96 156 88 150 C40 110 50 52 100 34Z" fill="url(#lg1)"/>
+      <path d="M100 48 L100 148" stroke="#0f3b2c" stroke-width="5" stroke-linecap="round"/>
+      <path d="M100 80 L78 64 M100 100 L74 86 M100 120 L80 110 M100 80 L122 64 M100 100 L126 86 M100 120 L120 110" stroke="#0f3b2c" stroke-width="4" stroke-linecap="round"/>
+      <path d="M40 160 Q70 145 100 160 T160 160" stroke="url(#lg2)" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+    </svg>
+    <div class="brand-ar" data-a="0.9">إيكوفيد</div>
+    <div class="brand-en" data-a="1.4">ECOFEED</div>
+    <div class="tagline" data-a="2.2">علف الأزولا الطبيعي… قوة الطبيعة لمواشيك وأسماكك</div>
+  </div>
+
+  <!-- Scene 2: what is azolla -->
+  <div class="scene" data-s="5.8,13">
+    <div class="row">
+      <div class="bullets">
+        <div class="title" data-a="6.1" style="margin-bottom:10px">ما هي <span>الأزولا</span>؟</div>
+        <div class="card" data-a="6.9"><div class="ic">🌿</div><div>نبتة مائية سريعة النمو<small>تتضاعف كتلتها خلال أيام قليلة</small></div></div>
+        <div class="card" data-a="7.9"><div class="ic">💪</div><div>غنية بالبروتين<small>وبالأحماض الأمينية الأساسية</small></div></div>
+        <div class="card" data-a="8.9"><div class="ic">✨</div><div>فيتامينات ومعادن طبيعية<small>بيتا كاروتين، كالسيوم، فوسفور، حديد…</small></div></div>
+      </div>
+      <div class="bubble" data-a="6.3" data-k="pop"><canvas id="zoom" width="620" height="620"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Scene 3: animals -->
+  <div class="scene" data-s="13,21.5">
+    <div class="title" data-a="13.3">علف واحد… <span>لكل مزرعة</span></div>
+    <div class="grid">
+      <div class="animal" data-a="14.0" data-k="pop"><div class="e">🐑</div><div class="n">الأغنام</div></div>
+      <div class="animal" data-a="14.3" data-k="pop"><div class="e">🐄</div><div class="n">الأبقار</div></div>
+      <div class="animal" data-a="14.6" data-k="pop"><div class="e">🥛</div><div class="n">الأبقار الحلوب</div></div>
+      <div class="animal" data-a="14.9" data-k="pop"><div class="e">🐐</div><div class="n">الماعز</div></div>
+      <div class="animal" data-a="15.2" data-k="pop"><div class="e">🐔</div><div class="n">الدواجن</div></div>
+      <div class="animal" data-a="15.5" data-k="pop"><div class="e">🐎</div><div class="n">الخيول</div></div>
+      <div class="animal" data-a="15.8" data-k="pop"><div class="e">🐪</div><div class="n">الإبل</div></div>
+      <div class="animal fish" data-a="16.1" data-k="pop"><div class="e">🐟</div><div class="n">البلطي الأحمر</div></div>
+    </div>
+  </div>
+
+  <!-- Scene 4: benefits -->
+  <div class="scene" data-s="21.5,29.5">
+    <div class="title" data-a="21.8">لماذا <span>إيكوفيد</span>؟</div>
+    <div class="benefits">
+      <div class="card" data-a="22.6"><div class="ic">💰</div><div>خفض تكاليف التغذية<small>بديل طبيعي يقلل كلفة الأعلاف</small></div></div>
+      <div class="card" data-a="23.3"><div class="ic">🥛</div><div>دعم الإنتاج<small>الحليب واللحم والبيض والأسماك</small></div></div>
+      <div class="card" data-a="24.0"><div class="ic">❤️</div><div>صحة أفضل للقطيع<small>تغذية متوازنة غنية بالعناصر الطبيعية</small></div></div>
+      <div class="card" data-a="24.7"><div class="ic">🌍</div><div>إنتاج مستدام<small>صديق للبيئة وموفر للمياه والأرض</small></div></div>
+    </div>
+  </div>
+
+  <!-- Scene 5: process -->
+  <div class="scene" data-s="29.5,36.5">
+    <div class="title" data-a="29.8">من الحوض… <span>إلى مزرعتك</span></div>
+    <div class="steps">
+      <div class="step" data-a="30.5" data-k="pop"><div class="num">1</div><div class="e">🌱</div><div class="n">الإنتاج</div><div class="d">زراعة الأزولا في أحواض مراقبة</div></div>
+      <div class="arrow" data-a="31.1">←</div>
+      <div class="step" data-a="31.5" data-k="pop"><div class="num">2</div><div class="e">☀️</div><div class="n">التحويل</div><div class="d">حصاد وتجفيف وتحضير العلف</div></div>
+      <div class="arrow" data-a="32.1">←</div>
+      <div class="step" data-a="32.5" data-k="pop"><div class="num">3</div><div class="e">🚚</div><div class="n">التوصيل</div><div class="d">إلى مربي المواشي والأسماك</div></div>
+    </div>
+    <div class="forms" data-a="33.4">أزولا طازجة • أزولا مجففة • خلطات علف</div>
+  </div>
+
+  <!-- Scene 6: outro -->
+  <div class="scene" data-s="36.5,45">
+    <svg class="logo" data-a="36.8" data-k="pop" viewBox="0 0 200 200" style="width:200px;height:200px"><use href="#logoG"/></svg>
+    <div class="brand-ar" data-a="37.3" style="font-size:160px">إيكوفيد</div>
+    <div class="tagline" data-a="38.0" style="margin-top:18px">علف طبيعي… لإنتاج أوفر ومستقبل أخضر</div>
+    <div class="cta" data-a="39.0" data-k="pop">اطلب علف الأزولا الآن</div>
+    <div class="contact" data-a="39.8" id="contact"></div>
+  </div>
+
+  <div class="wm" id="wm"><svg viewBox="0 0 200 200"><use href="#logoG"/></svg><span>إيكوفيد</span></div>
+  <div class="vignette"></div>
+  <div class="bar" id="bar"></div>
+</div>
+
+<script>
+const DURATION = 45;
+// Optional contact line for the last scene, e.g. ?contact=📞 0555 00 00 00
+const qs = new URLSearchParams(location.search);
+document.getElementById('contact').textContent = qs.get('contact') || '';
+
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOut = x=>1-Math.pow(1-x,3);
+const easeBack = x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function rng(seed){return ()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646}}
+
+// ---------- azolla frond model ----------
+function makeFrond(r, size){
+  const pts=[]; const branches=2+Math.floor(r()*3);
+  for(let b=0;b<branches;b++){
+    const ang=(b/branches)*Math.PI*2+r()*0.6; const len=5+Math.floor(r()*4);
+    for(let i=0;i<len;i++){
+      const d=i*size*0.17; const wob=Math.sin(i*0.9+b)*size*0.05;
+      const rr=size*(0.15-i*0.012)*(0.85+r()*0.3);
+      pts.push({x:Math.cos(ang)*d-Math.sin(ang)*wob,y:Math.sin(ang)*d+Math.cos(ang)*wob,r:Math.max(rr,size*0.06),s:r()});
+    }
+  }
+  return pts;
+}
+function drawFrond(ctx,f,x,y,rot,alpha){
+  ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.globalAlpha=alpha;
+  for(const p of f){
+    const g=Math.floor(150+p.s*70), rC=Math.floor(60+p.s*60);
+    ctx.fillStyle=`rgb(${rC},${g},${Math.floor(40+p.s*30)})`;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,0.18)';
+    ctx.beginPath();ctx.arc(p.x-p.r*0.3,p.y-p.r*0.3,p.r*0.4,0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();
+}
+const R=rng(42);
+const fronds=[];
+for(let i=0;i<70;i++){
+  const size=20+R()*45;
+  fronds.push({f:makeFrond(R,size),x:R()*2100-90,y:R()*1200-60,vx:(R()-0.5)*14,vy:(R()-0.5)*8,rot:R()*6.28,vr:(R()-0.5)*0.15,depth:R()});
+}
+const R2=rng(7); const zoomFronds=[];
+for(let i=0;i<26;i++){const s=60+R2()*70;zoomFronds.push({f:makeFrond(R2,s),x:R2()*620,y:R2()*620,rot:R2()*6.28,vr:(R2()-0.5)*0.12});}
+
+const bg=document.getElementById('bg').getContext('2d');
+const zc=document.getElementById('zoom').getContext('2d');
+
+// background palette per scene [top,bottom]
+const pal=[[0,'#0b3a2a','#041a12'],[5.8,'#0f4a3a','#06261c'],[13,'#123f52','#06202b'],[21.5,'#0f3b2c','#071f17'],[29.5,'#1d4a2a','#0a2012'],[36.5,'#0b3a2a','#03140d']];
+function hex(c){return [1,3,5].map(i=>parseInt(c.substr(i,2),16))}
+function mix(a,b,k){const A=hex(a),B=hex(b);return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(',')})`}
+function palAt(t){
+  let i=0;while(i<pal.length-1&&t>=pal[i+1][0])i++;
+  const cur=pal[i],nxt=pal[Math.min(i+1,pal.length-1)];
+  const k=nxt===cur?0:clamp((t-(nxt[0]-1))/1);
+  return [mix(cur[1],nxt[1],k),mix(cur[2],nxt[2],k)];
+}
+
+function drawBg(t){
+  const [c1,c2]=palAt(t);
+  const g=bg.createLinearGradient(0,0,0,1080);g.addColorStop(0,c1);g.addColorStop(1,c2);
+  bg.fillStyle=g;bg.fillRect(0,0,1920,1080);
+  // caustic light ripples
+  bg.save();bg.globalCompositeOperation='lighter';
+  for(let i=0;i<7;i++){
+    const y=150*i+Math.sin(t*0.5+i)*40;
+    bg.strokeStyle=`rgba(155,227,107,${0.035})`;bg.lineWidth=60;
+    bg.beginPath();
+    for(let x=-50;x<=1970;x+=40){const yy=y+Math.sin(x*0.004+t*0.8+i*1.3)*50;x===-50?bg.moveTo(x,yy):bg.lineTo(x,yy)}
+    bg.stroke();
+  }
+  // light rays
+  for(let i=0;i<5;i++){
+    const x=300+i*380+Math.sin(t*0.3+i)*80;
+    const lg=bg.createLinearGradient(x,0,x-200,1080);lg.addColorStop(0,'rgba(255,248,225,0.07)');lg.addColorStop(1,'rgba(255,248,225,0)');
+    bg.fillStyle=lg;bg.beginPath();bg.moveTo(x-60,0);bg.lineTo(x+60,0);bg.lineTo(x-150,1080);bg.lineTo(x-350,1080);bg.closePath();bg.fill();
+  }
+  bg.restore();
+  // fronds; denser on intro & outro
+  const dens = 0.35+0.65*Math.max(clamp(1-(t-4)/2), clamp((t-36)/2));
+  for(let i=0;i<fronds.length;i++){
+    const F=fronds[i];
+    let x=((F.x+F.vx*t)%2100+2100)%2100-90, y=((F.y+F.vy*t)%1200+1200)%1200-60;
+    const a=(0.2+F.depth*0.45)*(i/fronds.length<dens?1:0.12);
+    const intro=clamp(t/1.5);
+    drawFrond(bg,F.f,x,y,F.rot+F.vr*t,a*intro);
+  }
+}
+function drawZoom(t){
+  const g=zc.createRadialGradient(310,310,50,310,310,330);g.addColorStop(0,'#1f6f8a');g.addColorStop(1,'#0b3a4a');
+  zc.fillStyle=g;zc.fillRect(0,0,620,620);
+  const s=1+clamp((t-6)/7)*0.25;
+  zc.save();zc.translate(310,310);zc.scale(s,s);zc.translate(-310,-310);
+  for(const F of zoomFronds)drawFrond(zc,F.f,F.x+Math.sin(t*0.4+F.rot)*12,F.y+Math.cos(t*0.35+F.rot)*10,F.rot+F.vr*t,0.95);
+  zc.restore();
+}
+
+const scenes=[...document.querySelectorAll('.scene')].map(el=>{const [a,b]=el.dataset.s.split(',').map(Number);return {el,a,b}});
+const items=[...document.querySelectorAll('[data-a]')].map(el=>({el,t0:+el.dataset.a,k:el.dataset.k||'up'}));
+const wm=document.getElementById('wm'), bar=document.getElementById('bar');
+
+window.renderAt=function(t){
+  drawBg(t);
+  if(t>5&&t<14)drawZoom(t);
+  for(const s of scenes){
+    const fi=clamp((t-s.a)/0.5), fo=s.b>=DURATION?1:clamp((s.b-t)/0.5);
+    const o=Math.min(fi,fo);
+    s.el.style.opacity=o; s.el.style.visibility=o>0?'visible':'hidden';
+    // gentle push-in while scene is live
+    const z=1+0.03*clamp((t-s.a)/(s.b-s.a)); const out=1+0.06*(1-fo);
+    s.el.style.transform=`scale(${z*out})`;
+  }
+  for(const it of items){
+    const p=clamp((t-it.t0)/0.8);
+    if(it.k==='pop'){const e=p>=1?1:easeBack(p);it.el.style.opacity=clamp(p*2);it.el.style.transform=`scale(${0.4+0.6*e})`;}
+    else{const e=easeOut(p);it.el.style.opacity=e;it.el.style.transform=`translateY(${(1-e)*50}px)`;}
+  }
+  // finale gentle float on logos
+  const wmO=clamp((t-6)/0.6)*clamp((36.3-t)/0.5);
+  wm.style.opacity=wmO*0.9;
+  bar.style.width=(clamp(t/DURATION)*1920)+'px';
+  const fadeAll=clamp(t/0.6)*clamp((DURATION-t)/0.8);
+  document.getElementById('stage').style.filter=`brightness(${fadeAll})`;
+};
+window.DURATION=DURATION;
+if(!qs.has('render')){ // live preview
+  const t0=performance.now();
+  (function loop(){renderAt(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();
+}
+</script>
+</body>
+</html>
